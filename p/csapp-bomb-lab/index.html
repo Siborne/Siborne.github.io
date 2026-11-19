@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" dir="ltr">
+<html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="完整记录 CMU CS:APP Bomb Lab 六个关卡的拆弹过程，逐行解读 x86-64 汇编代码，涵盖函数传参约定、循环与数组、跳转表、递归二分查找、位运算字符映射、链表重组降序校验等核心考点。">
 <title>CMU 15-213（CS:APP）Bomb Lab 通关实录：从汇编小白到拆弹高手</title>
 
 <link rel='canonical' href='https://Siborne.top/p/csapp-bomb-lab/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="CMU 15-213（CS:APP）Bomb Lab 通关实录：从汇编小白到拆弹高手">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="CMU 15-213（CS:APP）Bomb Lab 通关实录：从汇编小白到拆弹高手">
 <meta property='og:description' content="完整记录 CMU CS:APP Bomb Lab 六个关卡的拆弹过程，逐行解读 x86-64 汇编代码，涵盖函数传参约定、循环与数组、跳转表、递归二分查找、位运算字符映射、链表重组降序校验等核心考点。">
 <meta property='og:url' content='https://Siborne.top/p/csapp-bomb-lab/'>
 <meta property='og:site_name' content='Siborne'>
@@ -631,25 +631,25 @@
 </div><h3 id="输入流所有权新手最易踩的坑">输入流所有权：新手最易踩的坑
 </h3><p>这是贯穿整个实验最重要的概念——分清楚你当前在跟谁说话：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>终端显示</th>
-					<th>你在跟谁说话</th>
-					<th>能输入什么</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>有 <code>(gdb)</code> 提示符</td>
-					<td>GDB 调试器</td>
-					<td>调试命令：<code>c</code>、<code>r</code>、<code>disassemble</code>、<code>x/s</code> 等</td>
-			</tr>
-			<tr>
-					<td>只有一个绿色闪烁光标</td>
-					<td>炸弹程序</td>
-					<td>拆弹密码！<strong>绝不能</strong>在此输入 GDB 命令</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>终端显示</th>
+          <th>你在跟谁说话</th>
+          <th>能输入什么</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>有 <code>(gdb)</code> 提示符</td>
+          <td>GDB 调试器</td>
+          <td>调试命令：<code>c</code>、<code>r</code>、<code>disassemble</code>、<code>x/s</code> 等</td>
+      </tr>
+      <tr>
+          <td>只有一个绿色闪烁光标</td>
+          <td>炸弹程序</td>
+          <td>拆弹密码！<strong>绝不能</strong>在此输入 GDB 命令</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>如果程序卡死或处于炸弹等待输入状态，随时按 <strong>Ctrl + C</strong> 强行拦截程序，让 <code>(gdb)</code> 提示符重新出现。</p>
@@ -794,58 +794,58 @@
 </div><p><strong>数组偏移量计算</strong>：</p>
 <p>汇编中看不到 <code>num[i]</code>，只有 <code>偏移量(%rsp)</code>。以 <code>%rsp</code> 为基地址，<code>int</code> 占 4 字节：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>数组项</th>
-					<th>下标</th>
-					<th>偏移量</th>
-					<th>汇编写法</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>num[0]</td>
-					<td>0</td>
-					<td>0×4=0</td>
-					<td><code>(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[1]</td>
-					<td>1</td>
-					<td>1×4=4</td>
-					<td><code>0x4(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[2]</td>
-					<td>2</td>
-					<td>2×4=8</td>
-					<td><code>0x8(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[3]</td>
-					<td>3</td>
-					<td>3×4=12</td>
-					<td><code>0xc(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[4]</td>
-					<td>4</td>
-					<td>4×4=16</td>
-					<td><code>0x10(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[5]</td>
-					<td>5</td>
-					<td>5×4=20</td>
-					<td><code>0x14(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[6]</td>
-					<td>6</td>
-					<td>6×4=24</td>
-					<td><code>0x18(%rsp)</code>（哨兵，不存数据）</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>数组项</th>
+          <th>下标</th>
+          <th>偏移量</th>
+          <th>汇编写法</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>num[0]</td>
+          <td>0</td>
+          <td>0×4=0</td>
+          <td><code>(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[1]</td>
+          <td>1</td>
+          <td>1×4=4</td>
+          <td><code>0x4(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[2]</td>
+          <td>2</td>
+          <td>2×4=8</td>
+          <td><code>0x8(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[3]</td>
+          <td>3</td>
+          <td>3×4=12</td>
+          <td><code>0xc(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[4]</td>
+          <td>4</td>
+          <td>4×4=16</td>
+          <td><code>0x10(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[5]</td>
+          <td>5</td>
+          <td>5×4=20</td>
+          <td><code>0x14(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[6]</td>
+          <td>6</td>
+          <td>6×4=24</td>
+          <td><code>0x18(%rsp)</code>（哨兵，不存数据）</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>核心公式：<strong>地址 = 基地址 + (下标 × 元素字节数)</strong></p>
@@ -954,28 +954,28 @@
 </div>
 </div><p><strong>关键概念：<code>ja</code> vs <code>jg</code></strong></p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>指令</th>
-					<th>全称</th>
-					<th>比较方式</th>
-					<th>适用场景</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>ja</code></td>
-					<td>Jump if Above</td>
-					<td>无符号比较</td>
-					<td>所有位当正数，负数会被当作巨大正数</td>
-			</tr>
-			<tr>
-					<td><code>jg</code></td>
-					<td>Jump if Greater</td>
-					<td>有符号比较</td>
-					<td>最高位当符号位，支持负数比较</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>指令</th>
+          <th>全称</th>
+          <th>比较方式</th>
+          <th>适用场景</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>ja</code></td>
+          <td>Jump if Above</td>
+          <td>无符号比较</td>
+          <td>所有位当正数，负数会被当作巨大正数</td>
+      </tr>
+      <tr>
+          <td><code>jg</code></td>
+          <td>Jump if Greater</td>
+          <td>有符号比较</td>
+          <td>最高位当符号位，支持负数比较</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>这里用了 <code>ja</code>，输入负数时其补码 <code>0xFFFFFFFF</code> 在无符号视角下是 4294967295，远大于 7，直接触发爆炸。</p>
 <p><strong>跳转表寻址公式</strong>：<code>跳转目标所在地址 = 表基地址(0x402470) + (索引 × 8)</code></p>
@@ -996,55 +996,55 @@
 </div>
 </div><p><strong>8 组完整答案</strong>：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>num1</th>
-					<th>num2 (十进制)</th>
-					<th>通关密码</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>0</td>
-					<td>207</td>
-					<td><code>0 207</code></td>
-			</tr>
-			<tr>
-					<td>1</td>
-					<td>311</td>
-					<td><code>1 311</code></td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>707</td>
-					<td><code>2 707</code></td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>256</td>
-					<td><code>3 256</code></td>
-			</tr>
-			<tr>
-					<td>4</td>
-					<td>389</td>
-					<td><code>4 389</code></td>
-			</tr>
-			<tr>
-					<td>5</td>
-					<td>206</td>
-					<td><code>5 206</code></td>
-			</tr>
-			<tr>
-					<td>6</td>
-					<td>682</td>
-					<td><code>6 682</code></td>
-			</tr>
-			<tr>
-					<td>7</td>
-					<td>327</td>
-					<td><code>7 327</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>num1</th>
+          <th>num2 (十进制)</th>
+          <th>通关密码</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>0</td>
+          <td>207</td>
+          <td><code>0 207</code></td>
+      </tr>
+      <tr>
+          <td>1</td>
+          <td>311</td>
+          <td><code>1 311</code></td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>707</td>
+          <td><code>2 707</code></td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>256</td>
+          <td><code>3 256</code></td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>389</td>
+          <td><code>4 389</code></td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>206</td>
+          <td><code>5 206</code></td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>682</td>
+          <td><code>6 682</code></td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>327</td>
+          <td><code>7 327</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>答案</strong>（任选一组）：<code>0 207</code></p>
 <hr>
@@ -1169,25 +1169,25 @@
 </div><p><strong>关键优化：<code>shr $0x1f, %ecx</code> 取符号位</strong></p>
 <p>汇编中用 <code>sar</code>（算术右移）做除法，但 <code>sar</code> 在负数上会<strong>向下取整</strong>，而 C 语言整数除法要求<strong>向零取整</strong>：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>表达式</th>
-					<th>C 语言要求</th>
-					<th><code>sar</code> 直接算</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>15 / 2</code></td>
-					<td>7</td>
-					<td>7 ✓</td>
-			</tr>
-			<tr>
-					<td><code>-15 / 2</code></td>
-					<td>-7</td>
-					<td>-8 ✗</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>表达式</th>
+          <th>C 语言要求</th>
+          <th><code>sar</code> 直接算</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>15 / 2</code></td>
+          <td>7</td>
+          <td>7 ✓</td>
+      </tr>
+      <tr>
+          <td><code>-15 / 2</code></td>
+          <td>-7</td>
+          <td>-8 ✗</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>编译器的微操：先 <code>shr $0x1f</code> 取符号位（正数得 0，负数得 1），再 <code>add</code> 加到被除数上，然后 <code>sar</code>。这样就修复了负数除法的偏差。</p>
 <p><strong>推导 num1</strong>：</p>
@@ -1304,48 +1304,48 @@
 </div>
 </div><p><strong>字典前 16 个字符索引对照表</strong>：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>索引</th>
-					<th>0</th>
-					<th>1</th>
-					<th>2</th>
-					<th>3</th>
-					<th>4</th>
-					<th>5</th>
-					<th>6</th>
-					<th>7</th>
-					<th>8</th>
-					<th>9</th>
-					<th>10</th>
-					<th>11</th>
-					<th>12</th>
-					<th>13</th>
-					<th>14</th>
-					<th>15</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>字符</td>
-					<td>m</td>
-					<td>a</td>
-					<td>d</td>
-					<td>u</td>
-					<td>i</td>
-					<td>e</td>
-					<td>r</td>
-					<td>s</td>
-					<td>n</td>
-					<td>f</td>
-					<td>o</td>
-					<td>t</td>
-					<td>v</td>
-					<td>b</td>
-					<td>y</td>
-					<td>l</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>索引</th>
+          <th>0</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>5</th>
+          <th>6</th>
+          <th>7</th>
+          <th>8</th>
+          <th>9</th>
+          <th>10</th>
+          <th>11</th>
+          <th>12</th>
+          <th>13</th>
+          <th>14</th>
+          <th>15</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>字符</td>
+          <td>m</td>
+          <td>a</td>
+          <td>d</td>
+          <td>u</td>
+          <td>i</td>
+          <td>e</td>
+          <td>r</td>
+          <td>s</td>
+          <td>n</td>
+          <td>f</td>
+          <td>o</td>
+          <td>t</td>
+          <td>v</td>
+          <td>b</td>
+          <td>y</td>
+          <td>l</td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>逆推</strong>——目标 <code>flyers</code> 每个字母对应的索引：</p>
 <ul>
@@ -1353,38 +1353,38 @@
 </ul>
 <p>所以需要 6 个字符，其 ASCII 码低 4 位依次为 <code>9, f, e, 5, 6, 7</code>（十六进制）。查 ASCII 码表：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>低4位</th>
-					<th>可选字母</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>9 (0x9)</td>
-					<td><code>i</code> (0x69) 或 <code>y</code> (0x79)</td>
-			</tr>
-			<tr>
-					<td>15 (0xf)</td>
-					<td><code>o</code> (0x6f)</td>
-			</tr>
-			<tr>
-					<td>14 (0xe)</td>
-					<td><code>n</code> (0x6e)</td>
-			</tr>
-			<tr>
-					<td>5 (0x5)</td>
-					<td><code>e</code> (0x65) 或 <code>u</code> (0x75)</td>
-			</tr>
-			<tr>
-					<td>6 (0x6)</td>
-					<td><code>f</code> (0x66) 或 <code>v</code> (0x76)</td>
-			</tr>
-			<tr>
-					<td>7 (0x7)</td>
-					<td><code>g</code> (0x67) 或 <code>w</code> (0x77)</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>低4位</th>
+          <th>可选字母</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>9 (0x9)</td>
+          <td><code>i</code> (0x69) 或 <code>y</code> (0x79)</td>
+      </tr>
+      <tr>
+          <td>15 (0xf)</td>
+          <td><code>o</code> (0x6f)</td>
+      </tr>
+      <tr>
+          <td>14 (0xe)</td>
+          <td><code>n</code> (0x6e)</td>
+      </tr>
+      <tr>
+          <td>5 (0x5)</td>
+          <td><code>e</code> (0x65) 或 <code>u</code> (0x75)</td>
+      </tr>
+      <tr>
+          <td>6 (0x6)</td>
+          <td><code>f</code> (0x66) 或 <code>v</code> (0x76)</td>
+      </tr>
+      <tr>
+          <td>7 (0x7)</td>
+          <td><code>g</code> (0x67) 或 <code>w</code> (0x77)</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>选一组好记的：<strong><code>ionefg</code></strong>。</p>
 <p><strong>验算</strong>：</p>
@@ -1502,176 +1502,176 @@
 <p>第一步：将节点按 value 降序排列 → <strong>node3(924) → node4(691) → node5(477) → node6(443) → node1(332) → node2(168)</strong>，即节点顺序 <strong>3→4→5→6→1→2</strong>。</p>
 <p>第二步：用 <code>7-x</code> 逆推。程序会把输入改成 <code>7 - 输入值</code>，所以实际输入 = <code>7 - 期望节点编号</code>：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>期望节点</th>
-					<th>计算</th>
-					<th>应输入</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>node3</td>
-					<td>7-3</td>
-					<td><strong>4</strong></td>
-			</tr>
-			<tr>
-					<td>node4</td>
-					<td>7-4</td>
-					<td><strong>3</strong></td>
-			</tr>
-			<tr>
-					<td>node5</td>
-					<td>7-5</td>
-					<td><strong>2</strong></td>
-			</tr>
-			<tr>
-					<td>node6</td>
-					<td>7-6</td>
-					<td><strong>1</strong></td>
-			</tr>
-			<tr>
-					<td>node1</td>
-					<td>7-1</td>
-					<td><strong>6</strong></td>
-			</tr>
-			<tr>
-					<td>node2</td>
-					<td>7-2</td>
-					<td><strong>5</strong></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>期望节点</th>
+          <th>计算</th>
+          <th>应输入</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>node3</td>
+          <td>7-3</td>
+          <td><strong>4</strong></td>
+      </tr>
+      <tr>
+          <td>node4</td>
+          <td>7-4</td>
+          <td><strong>3</strong></td>
+      </tr>
+      <tr>
+          <td>node5</td>
+          <td>7-5</td>
+          <td><strong>2</strong></td>
+      </tr>
+      <tr>
+          <td>node6</td>
+          <td>7-6</td>
+          <td><strong>1</strong></td>
+      </tr>
+      <tr>
+          <td>node1</td>
+          <td>7-1</td>
+          <td><strong>6</strong></td>
+      </tr>
+      <tr>
+          <td>node2</td>
+          <td>7-2</td>
+          <td><strong>5</strong></td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>验算</strong>：输入 <code>4 3 2 1 6 5</code> → 变换后 <code>3 4 5 6 1 2</code> → values: 924, 691, 477, 443, 332, 168 ✓ 降序！</p>
 <p><strong>答案</strong>：<code>4 3 2 1 6 5</code></p>
 <hr>
 <h2 id="完整通关密码汇总">完整通关密码汇总
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>关卡</th>
-					<th>核心考点</th>
-					<th>密码</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Phase 1</td>
-					<td>函数传参 + 字符串比对</td>
-					<td><code>Border relations with Canada have never been better.</code></td>
-			</tr>
-			<tr>
-					<td>Phase 2</td>
-					<td>循环 + 一维数组（等比数列）</td>
-					<td><code>1 2 4 8 16 32</code></td>
-			</tr>
-			<tr>
-					<td>Phase 3</td>
-					<td>跳转表（switch-case）</td>
-					<td><code>0 207</code></td>
-			</tr>
-			<tr>
-					<td>Phase 4</td>
-					<td>递归（二分查找）</td>
-					<td><code>7 0</code></td>
-			</tr>
-			<tr>
-					<td>Phase 5</td>
-					<td>位运算 + ASCII 字符映射</td>
-					<td><code>ionefg</code></td>
-			</tr>
-			<tr>
-					<td>Phase 6</td>
-					<td>链表重排 + 降序校验</td>
-					<td><code>4 3 2 1 6 5</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>关卡</th>
+          <th>核心考点</th>
+          <th>密码</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Phase 1</td>
+          <td>函数传参 + 字符串比对</td>
+          <td><code>Border relations with Canada have never been better.</code></td>
+      </tr>
+      <tr>
+          <td>Phase 2</td>
+          <td>循环 + 一维数组（等比数列）</td>
+          <td><code>1 2 4 8 16 32</code></td>
+      </tr>
+      <tr>
+          <td>Phase 3</td>
+          <td>跳转表（switch-case）</td>
+          <td><code>0 207</code></td>
+      </tr>
+      <tr>
+          <td>Phase 4</td>
+          <td>递归（二分查找）</td>
+          <td><code>7 0</code></td>
+      </tr>
+      <tr>
+          <td>Phase 5</td>
+          <td>位运算 + ASCII 字符映射</td>
+          <td><code>ionefg</code></td>
+      </tr>
+      <tr>
+          <td>Phase 6</td>
+          <td>链表重排 + 降序校验</td>
+          <td><code>4 3 2 1 6 5</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="附录核心速查">附录：核心速查
 </h2><h3 id="x86-64-函数传参寄存器">x86-64 函数传参寄存器
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>参数顺序</th>
-					<th>64 位寄存器</th>
-					<th>32 位寄存器</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>第 1 参数</td>
-					<td><code>%rdi</code></td>
-					<td><code>%edi</code></td>
-			</tr>
-			<tr>
-					<td>第 2 参数</td>
-					<td><code>%rsi</code></td>
-					<td><code>%esi</code></td>
-			</tr>
-			<tr>
-					<td>第 3 参数</td>
-					<td><code>%rdx</code></td>
-					<td><code>%edx</code></td>
-			</tr>
-			<tr>
-					<td>第 4 参数</td>
-					<td><code>%rcx</code></td>
-					<td><code>%ecx</code></td>
-			</tr>
-			<tr>
-					<td>返回值</td>
-					<td><code>%rax</code></td>
-					<td><code>%eax</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>参数顺序</th>
+          <th>64 位寄存器</th>
+          <th>32 位寄存器</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>第 1 参数</td>
+          <td><code>%rdi</code></td>
+          <td><code>%edi</code></td>
+      </tr>
+      <tr>
+          <td>第 2 参数</td>
+          <td><code>%rsi</code></td>
+          <td><code>%esi</code></td>
+      </tr>
+      <tr>
+          <td>第 3 参数</td>
+          <td><code>%rdx</code></td>
+          <td><code>%edx</code></td>
+      </tr>
+      <tr>
+          <td>第 4 参数</td>
+          <td><code>%rcx</code></td>
+          <td><code>%ecx</code></td>
+      </tr>
+      <tr>
+          <td>返回值</td>
+          <td><code>%rax</code></td>
+          <td><code>%eax</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="gdb-常用命令">GDB 常用命令
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>命令</th>
-					<th>作用</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>b phase_X</code></td>
-					<td>在第 X 关入口设断点</td>
-			</tr>
-			<tr>
-					<td><code>b explode_bomb</code></td>
-					<td>保命断点（炸弹要炸时拦截）</td>
-			</tr>
-			<tr>
-					<td><code>r</code></td>
-					<td>重新运行程序</td>
-			</tr>
-			<tr>
-					<td><code>c</code></td>
-					<td>继续执行</td>
-			</tr>
-			<tr>
-					<td><code>disassemble func</code></td>
-					<td>反汇编指定函数</td>
-			</tr>
-			<tr>
-					<td><code>x/s 0xADDR</code></td>
-					<td>以字符串形式查看内存</td>
-			</tr>
-			<tr>
-					<td><code>x/wd 0xADDR</code></td>
-					<td>以十进制整数查看内存（4 字节）</td>
-			</tr>
-			<tr>
-					<td><code>x/8gx 0xADDR</code></td>
-					<td>以十六进制查看 8 个 8 字节单元</td>
-			</tr>
-			<tr>
-					<td><code>Ctrl + C</code></td>
-					<td>强行拦截运行中的程序</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>作用</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>b phase_X</code></td>
+          <td>在第 X 关入口设断点</td>
+      </tr>
+      <tr>
+          <td><code>b explode_bomb</code></td>
+          <td>保命断点（炸弹要炸时拦截）</td>
+      </tr>
+      <tr>
+          <td><code>r</code></td>
+          <td>重新运行程序</td>
+      </tr>
+      <tr>
+          <td><code>c</code></td>
+          <td>继续执行</td>
+      </tr>
+      <tr>
+          <td><code>disassemble func</code></td>
+          <td>反汇编指定函数</td>
+      </tr>
+      <tr>
+          <td><code>x/s 0xADDR</code></td>
+          <td>以字符串形式查看内存</td>
+      </tr>
+      <tr>
+          <td><code>x/wd 0xADDR</code></td>
+          <td>以十进制整数查看内存（4 字节）</td>
+      </tr>
+      <tr>
+          <td><code>x/8gx 0xADDR</code></td>
+          <td>以十六进制查看 8 个 8 字节单元</td>
+      </tr>
+      <tr>
+          <td><code>Ctrl + C</code></td>
+          <td>强行拦截运行中的程序</td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="核心公式">核心公式
 </h3><ul>

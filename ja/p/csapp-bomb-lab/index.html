@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/ja/p/csapp-bomb-lab/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="CMU 15-213（CS:APP）Bomb Lab 攻略記録：アセンブリ初心者からボム解体の達人へ">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="CMU 15-213（CS:APP）Bomb Lab 攻略記録：アセンブリ初心者からボム解体の達人へ">
 <meta property='og:description' content="CMU CS:APP Bomb Lab の6つのフェーズを完全攻略。x86-64アセンブリコードを1行ずつ解説し、関数呼び出し規約、ループと配列、ジャンプテーブル、再帰的二分探索、ビット演算による文字マッピング、リンクリストの再構成と降順検証などの重要ポイントを網羅。">
 <meta property='og:url' content='https://Siborne.top/ja/p/csapp-bomb-lab/'>
 <meta property='og:site_name' content='Siborne'>
@@ -611,25 +611,25 @@
 </div><h3 id="入力ストリームの所有権初心者が最もハマる罠">入力ストリームの所有権：初心者が最もハマる罠
 </h3><p>これは実験全体を通して最も重要な概念です——今誰と対話しているのかを常に意識すること：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>端末の表示</th>
-					<th>対話相手</th>
-					<th>入力できるもの</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>(gdb)</code> プロンプトあり</td>
-					<td>GDB デバッガ</td>
-					<td>デバッグコマンド：<code>c</code>、<code>r</code>、<code>disassemble</code>、<code>x/s</code> 等</td>
-			</tr>
-			<tr>
-					<td>緑色の点滅カーソルのみ</td>
-					<td>爆弾プログラム</td>
-					<td>解体パスワード！<strong>絶対に</strong>ここで GDB コマンドを入力しない</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>端末の表示</th>
+          <th>対話相手</th>
+          <th>入力できるもの</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>(gdb)</code> プロンプトあり</td>
+          <td>GDB デバッガ</td>
+          <td>デバッグコマンド：<code>c</code>、<code>r</code>、<code>disassemble</code>、<code>x/s</code> 等</td>
+      </tr>
+      <tr>
+          <td>緑色の点滅カーソルのみ</td>
+          <td>爆弾プログラム</td>
+          <td>解体パスワード！<strong>絶対に</strong>ここで GDB コマンドを入力しない</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>プログラムがフリーズしたり爆弾が入力を待っている状態であれば、いつでも <strong>Ctrl + C</strong> でプログラムを強制中断し、<code>(gdb)</code> プロンプトを取り戻せます。</p>
@@ -774,58 +774,58 @@
 </div><p><strong>配列オフセット計算</strong>：</p>
 <p>アセンブリでは <code>num[i]</code> は見えず、<code>オフセット(%rsp)</code> のみです。<code>%rsp</code> をベースアドレス、<code>int</code> は4バイト：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>要素</th>
-					<th>インデックス</th>
-					<th>オフセット</th>
-					<th>アセンブリ表記</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>num[0]</td>
-					<td>0</td>
-					<td>0×4=0</td>
-					<td><code>(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[1]</td>
-					<td>1</td>
-					<td>1×4=4</td>
-					<td><code>0x4(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[2]</td>
-					<td>2</td>
-					<td>2×4=8</td>
-					<td><code>0x8(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[3]</td>
-					<td>3</td>
-					<td>3×4=12</td>
-					<td><code>0xc(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[4]</td>
-					<td>4</td>
-					<td>4×4=16</td>
-					<td><code>0x10(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[5]</td>
-					<td>5</td>
-					<td>5×4=20</td>
-					<td><code>0x14(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[6]</td>
-					<td>6</td>
-					<td>6×4=24</td>
-					<td><code>0x18(%rsp)</code>（番兵、データなし）</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>要素</th>
+          <th>インデックス</th>
+          <th>オフセット</th>
+          <th>アセンブリ表記</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>num[0]</td>
+          <td>0</td>
+          <td>0×4=0</td>
+          <td><code>(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[1]</td>
+          <td>1</td>
+          <td>1×4=4</td>
+          <td><code>0x4(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[2]</td>
+          <td>2</td>
+          <td>2×4=8</td>
+          <td><code>0x8(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[3]</td>
+          <td>3</td>
+          <td>3×4=12</td>
+          <td><code>0xc(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[4]</td>
+          <td>4</td>
+          <td>4×4=16</td>
+          <td><code>0x10(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[5]</td>
+          <td>5</td>
+          <td>5×4=20</td>
+          <td><code>0x14(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[6]</td>
+          <td>6</td>
+          <td>6×4=24</td>
+          <td><code>0x18(%rsp)</code>（番兵、データなし）</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>核心公式：<strong>アドレス = ベースアドレス + (インデックス × 要素バイト数)</strong></p>
@@ -934,28 +934,28 @@
 </div>
 </div><p><strong>重要概念：<code>ja</code> vs <code>jg</code></strong></p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>命令</th>
-					<th>正式名</th>
-					<th>比較方式</th>
-					<th>使用場面</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>ja</code></td>
-					<td>Jump if Above</td>
-					<td>符号なし比較</td>
-					<td>全ビットを正数扱い、負数は巨大な正数になる</td>
-			</tr>
-			<tr>
-					<td><code>jg</code></td>
-					<td>Jump if Greater</td>
-					<td>符号付き比較</td>
-					<td>最上位ビットを符号ビット扱い、負数比較可能</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>命令</th>
+          <th>正式名</th>
+          <th>比較方式</th>
+          <th>使用場面</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>ja</code></td>
+          <td>Jump if Above</td>
+          <td>符号なし比較</td>
+          <td>全ビットを正数扱い、負数は巨大な正数になる</td>
+      </tr>
+      <tr>
+          <td><code>jg</code></td>
+          <td>Jump if Greater</td>
+          <td>符号付き比較</td>
+          <td>最上位ビットを符号ビット扱い、負数比較可能</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>ここでは <code>ja</code> が使われているため、負数（例：-1）を入力すると、その2の補数 <code>0xFFFFFFFF</code> が符号なしでは 4294967295 となり、7よりはるかに大きいため即座に爆発します。</p>
 <p><strong>ジャンプテーブルアドレッシング公式</strong>：<code>ジャンプ先アドレス = テーブルベース(0x402470) + (インデックス × 8)</code></p>
@@ -976,55 +976,55 @@
 </div>
 </div><p><strong>8組の完全な解答</strong>：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>num1</th>
-					<th>num2 (10進数)</th>
-					<th>パスワード</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>0</td>
-					<td>207</td>
-					<td><code>0 207</code></td>
-			</tr>
-			<tr>
-					<td>1</td>
-					<td>311</td>
-					<td><code>1 311</code></td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>707</td>
-					<td><code>2 707</code></td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>256</td>
-					<td><code>3 256</code></td>
-			</tr>
-			<tr>
-					<td>4</td>
-					<td>389</td>
-					<td><code>4 389</code></td>
-			</tr>
-			<tr>
-					<td>5</td>
-					<td>206</td>
-					<td><code>5 206</code></td>
-			</tr>
-			<tr>
-					<td>6</td>
-					<td>682</td>
-					<td><code>6 682</code></td>
-			</tr>
-			<tr>
-					<td>7</td>
-					<td>327</td>
-					<td><code>7 327</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>num1</th>
+          <th>num2 (10進数)</th>
+          <th>パスワード</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>0</td>
+          <td>207</td>
+          <td><code>0 207</code></td>
+      </tr>
+      <tr>
+          <td>1</td>
+          <td>311</td>
+          <td><code>1 311</code></td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>707</td>
+          <td><code>2 707</code></td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>256</td>
+          <td><code>3 256</code></td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>389</td>
+          <td><code>4 389</code></td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>206</td>
+          <td><code>5 206</code></td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>682</td>
+          <td><code>6 682</code></td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>327</td>
+          <td><code>7 327</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>解答</strong>（いずれか1組を選択）：<code>0 207</code></p>
 <hr>
@@ -1149,25 +1149,25 @@
 </div><p><strong>重要な最適化：<code>shr $0x1f, %ecx</code> による符号ビット抽出</strong></p>
 <p>アセンブリでは <code>sar</code>（算術右シフト）で除算を行いますが、<code>sar</code> は負数に対して<strong>切り下げ</strong>を行います。一方 C 言語の整数除算は<strong>ゼロ方向への切り捨て</strong>が要求されます：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>式</th>
-					<th>C 言語の要求</th>
-					<th><code>sar</code> 単体の結果</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>15 / 2</code></td>
-					<td>7</td>
-					<td>7 ✓</td>
-			</tr>
-			<tr>
-					<td><code>-15 / 2</code></td>
-					<td>-7</td>
-					<td>-8 ✗</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>式</th>
+          <th>C 言語の要求</th>
+          <th><code>sar</code> 単体の結果</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>15 / 2</code></td>
+          <td>7</td>
+          <td>7 ✓</td>
+      </tr>
+      <tr>
+          <td><code>-15 / 2</code></td>
+          <td>-7</td>
+          <td>-8 ✗</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>コンパイラの巧妙なテクニック：まず <code>shr $0x1f</code> で符号ビットを抽出し（正→0、負→1）、それを <code>add</code> で被除数に加算してから <code>sar</code> を実行。これで負数除算のズレを補正しています。</p>
 <p><strong>num1 の導出</strong>：</p>
@@ -1284,48 +1284,48 @@
 </div>
 </div><p><strong>辞書の先頭16文字のインデックス対応表</strong>：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>インデックス</th>
-					<th>0</th>
-					<th>1</th>
-					<th>2</th>
-					<th>3</th>
-					<th>4</th>
-					<th>5</th>
-					<th>6</th>
-					<th>7</th>
-					<th>8</th>
-					<th>9</th>
-					<th>10</th>
-					<th>11</th>
-					<th>12</th>
-					<th>13</th>
-					<th>14</th>
-					<th>15</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>文字</td>
-					<td>m</td>
-					<td>a</td>
-					<td>d</td>
-					<td>u</td>
-					<td>i</td>
-					<td>e</td>
-					<td>r</td>
-					<td>s</td>
-					<td>n</td>
-					<td>f</td>
-					<td>o</td>
-					<td>t</td>
-					<td>v</td>
-					<td>b</td>
-					<td>y</td>
-					<td>l</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>インデックス</th>
+          <th>0</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>5</th>
+          <th>6</th>
+          <th>7</th>
+          <th>8</th>
+          <th>9</th>
+          <th>10</th>
+          <th>11</th>
+          <th>12</th>
+          <th>13</th>
+          <th>14</th>
+          <th>15</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>文字</td>
+          <td>m</td>
+          <td>a</td>
+          <td>d</td>
+          <td>u</td>
+          <td>i</td>
+          <td>e</td>
+          <td>r</td>
+          <td>s</td>
+          <td>n</td>
+          <td>f</td>
+          <td>o</td>
+          <td>t</td>
+          <td>v</td>
+          <td>b</td>
+          <td>y</td>
+          <td>l</td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>逆引き</strong>——ターゲット <code>flyers</code> の各文字に必要なインデックス：</p>
 <ul>
@@ -1333,38 +1333,38 @@
 </ul>
 <p>したがって、ASCII コードの下位4ビットが <code>9, f, e, 5, 6, 7</code>（16進数）となる6文字が必要です。小文字 ASCII コード表を確認：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>下位4ビット</th>
-					<th>候補文字</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>9 (0x9)</td>
-					<td><code>i</code> (0x69) または <code>y</code> (0x79)</td>
-			</tr>
-			<tr>
-					<td>15 (0xf)</td>
-					<td><code>o</code> (0x6f)</td>
-			</tr>
-			<tr>
-					<td>14 (0xe)</td>
-					<td><code>n</code> (0x6e)</td>
-			</tr>
-			<tr>
-					<td>5 (0x5)</td>
-					<td><code>e</code> (0x65) または <code>u</code> (0x75)</td>
-			</tr>
-			<tr>
-					<td>6 (0x6)</td>
-					<td><code>f</code> (0x66) または <code>v</code> (0x76)</td>
-			</tr>
-			<tr>
-					<td>7 (0x7)</td>
-					<td><code>g</code> (0x67) または <code>w</code> (0x77)</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>下位4ビット</th>
+          <th>候補文字</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>9 (0x9)</td>
+          <td><code>i</code> (0x69) または <code>y</code> (0x79)</td>
+      </tr>
+      <tr>
+          <td>15 (0xf)</td>
+          <td><code>o</code> (0x6f)</td>
+      </tr>
+      <tr>
+          <td>14 (0xe)</td>
+          <td><code>n</code> (0x6e)</td>
+      </tr>
+      <tr>
+          <td>5 (0x5)</td>
+          <td><code>e</code> (0x65) または <code>u</code> (0x75)</td>
+      </tr>
+      <tr>
+          <td>6 (0x6)</td>
+          <td><code>f</code> (0x66) または <code>v</code> (0x76)</td>
+      </tr>
+      <tr>
+          <td>7 (0x7)</td>
+          <td><code>g</code> (0x67) または <code>w</code> (0x77)</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>覚えやすい組み合わせ：<strong><code>ionefg</code></strong>。</p>
 <p><strong>検証</strong>：</p>
@@ -1482,176 +1482,176 @@
 <p>ステップ1：ノードを値の降順にソート → <strong>node3(924) → node4(691) → node5(477) → node6(443) → node1(332) → node2(168)</strong>、すなわちノード順序 <strong>3→4→5→6→1→2</strong>。</p>
 <p>ステップ2：<code>7-x</code> で逆算。プログラムは入力を <code>7 - 入力値</code> に変換するので、実際の入力 = <code>7 - 目標ノード番号</code>：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>目標ノード</th>
-					<th>計算</th>
-					<th>入力値</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>node3</td>
-					<td>7-3</td>
-					<td><strong>4</strong></td>
-			</tr>
-			<tr>
-					<td>node4</td>
-					<td>7-4</td>
-					<td><strong>3</strong></td>
-			</tr>
-			<tr>
-					<td>node5</td>
-					<td>7-5</td>
-					<td><strong>2</strong></td>
-			</tr>
-			<tr>
-					<td>node6</td>
-					<td>7-6</td>
-					<td><strong>1</strong></td>
-			</tr>
-			<tr>
-					<td>node1</td>
-					<td>7-1</td>
-					<td><strong>6</strong></td>
-			</tr>
-			<tr>
-					<td>node2</td>
-					<td>7-2</td>
-					<td><strong>5</strong></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>目標ノード</th>
+          <th>計算</th>
+          <th>入力値</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>node3</td>
+          <td>7-3</td>
+          <td><strong>4</strong></td>
+      </tr>
+      <tr>
+          <td>node4</td>
+          <td>7-4</td>
+          <td><strong>3</strong></td>
+      </tr>
+      <tr>
+          <td>node5</td>
+          <td>7-5</td>
+          <td><strong>2</strong></td>
+      </tr>
+      <tr>
+          <td>node6</td>
+          <td>7-6</td>
+          <td><strong>1</strong></td>
+      </tr>
+      <tr>
+          <td>node1</td>
+          <td>7-1</td>
+          <td><strong>6</strong></td>
+      </tr>
+      <tr>
+          <td>node2</td>
+          <td>7-2</td>
+          <td><strong>5</strong></td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>検証</strong>：入力 <code>4 3 2 1 6 5</code> → 変換後 <code>3 4 5 6 1 2</code> → 値: 924, 691, 477, 443, 332, 168 ✓ 降順！</p>
 <p><strong>解答</strong>：<code>4 3 2 1 6 5</code></p>
 <hr>
 <h2 id="全フェーズパスワード一覧">全フェーズパスワード一覧
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>フェーズ</th>
-					<th>核心ポイント</th>
-					<th>パスワード</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Phase 1</td>
-					<td>関数呼出規約 + 文字列比較</td>
-					<td><code>Border relations with Canada have never been better.</code></td>
-			</tr>
-			<tr>
-					<td>Phase 2</td>
-					<td>ループ + 1次元配列（等比数列）</td>
-					<td><code>1 2 4 8 16 32</code></td>
-			</tr>
-			<tr>
-					<td>Phase 3</td>
-					<td>ジャンプテーブル（switch-case）</td>
-					<td><code>0 207</code></td>
-			</tr>
-			<tr>
-					<td>Phase 4</td>
-					<td>再帰（二分探索）</td>
-					<td><code>7 0</code></td>
-			</tr>
-			<tr>
-					<td>Phase 5</td>
-					<td>ビット演算 + ASCII文字マッピング</td>
-					<td><code>ionefg</code></td>
-			</tr>
-			<tr>
-					<td>Phase 6</td>
-					<td>リンクリスト再構成 + 降順検証</td>
-					<td><code>4 3 2 1 6 5</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>フェーズ</th>
+          <th>核心ポイント</th>
+          <th>パスワード</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Phase 1</td>
+          <td>関数呼出規約 + 文字列比較</td>
+          <td><code>Border relations with Canada have never been better.</code></td>
+      </tr>
+      <tr>
+          <td>Phase 2</td>
+          <td>ループ + 1次元配列（等比数列）</td>
+          <td><code>1 2 4 8 16 32</code></td>
+      </tr>
+      <tr>
+          <td>Phase 3</td>
+          <td>ジャンプテーブル（switch-case）</td>
+          <td><code>0 207</code></td>
+      </tr>
+      <tr>
+          <td>Phase 4</td>
+          <td>再帰（二分探索）</td>
+          <td><code>7 0</code></td>
+      </tr>
+      <tr>
+          <td>Phase 5</td>
+          <td>ビット演算 + ASCII文字マッピング</td>
+          <td><code>ionefg</code></td>
+      </tr>
+      <tr>
+          <td>Phase 6</td>
+          <td>リンクリスト再構成 + 降順検証</td>
+          <td><code>4 3 2 1 6 5</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="付録クイックリファレンス">付録：クイックリファレンス
 </h2><h3 id="x86-64-関数呼出規約レジスタ">x86-64 関数呼出規約レジスタ
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>引数順序</th>
-					<th>64ビットレジスタ</th>
-					<th>32ビットレジスタ</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>第1引数</td>
-					<td><code>%rdi</code></td>
-					<td><code>%edi</code></td>
-			</tr>
-			<tr>
-					<td>第2引数</td>
-					<td><code>%rsi</code></td>
-					<td><code>%esi</code></td>
-			</tr>
-			<tr>
-					<td>第3引数</td>
-					<td><code>%rdx</code></td>
-					<td><code>%edx</code></td>
-			</tr>
-			<tr>
-					<td>第4引数</td>
-					<td><code>%rcx</code></td>
-					<td><code>%ecx</code></td>
-			</tr>
-			<tr>
-					<td>戻り値</td>
-					<td><code>%rax</code></td>
-					<td><code>%eax</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>引数順序</th>
+          <th>64ビットレジスタ</th>
+          <th>32ビットレジスタ</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>第1引数</td>
+          <td><code>%rdi</code></td>
+          <td><code>%edi</code></td>
+      </tr>
+      <tr>
+          <td>第2引数</td>
+          <td><code>%rsi</code></td>
+          <td><code>%esi</code></td>
+      </tr>
+      <tr>
+          <td>第3引数</td>
+          <td><code>%rdx</code></td>
+          <td><code>%edx</code></td>
+      </tr>
+      <tr>
+          <td>第4引数</td>
+          <td><code>%rcx</code></td>
+          <td><code>%ecx</code></td>
+      </tr>
+      <tr>
+          <td>戻り値</td>
+          <td><code>%rax</code></td>
+          <td><code>%eax</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="gdb-基本コマンド">GDB 基本コマンド
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>コマンド</th>
-					<th>目的</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>b phase_X</code></td>
-					<td>フェーズ X の入口にブレークポイント設定</td>
-			</tr>
-			<tr>
-					<td><code>b explode_bomb</code></td>
-					<td>安全用ブレークポイント（爆発を阻止）</td>
-			</tr>
-			<tr>
-					<td><code>r</code></td>
-					<td>プログラムを再実行</td>
-			</tr>
-			<tr>
-					<td><code>c</code></td>
-					<td>実行継続</td>
-			</tr>
-			<tr>
-					<td><code>disassemble func</code></td>
-					<td>指定関数を逆アセンブル</td>
-			</tr>
-			<tr>
-					<td><code>x/s 0xADDR</code></td>
-					<td>メモリを文字列として表示</td>
-			</tr>
-			<tr>
-					<td><code>x/wd 0xADDR</code></td>
-					<td>メモリを10進整数として表示（4バイト）</td>
-			</tr>
-			<tr>
-					<td><code>x/8gx 0xADDR</code></td>
-					<td>8個の8バイト単位を16進数で表示</td>
-			</tr>
-			<tr>
-					<td><code>Ctrl + C</code></td>
-					<td>実行中のプログラムを強制中断</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>コマンド</th>
+          <th>目的</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>b phase_X</code></td>
+          <td>フェーズ X の入口にブレークポイント設定</td>
+      </tr>
+      <tr>
+          <td><code>b explode_bomb</code></td>
+          <td>安全用ブレークポイント（爆発を阻止）</td>
+      </tr>
+      <tr>
+          <td><code>r</code></td>
+          <td>プログラムを再実行</td>
+      </tr>
+      <tr>
+          <td><code>c</code></td>
+          <td>実行継続</td>
+      </tr>
+      <tr>
+          <td><code>disassemble func</code></td>
+          <td>指定関数を逆アセンブル</td>
+      </tr>
+      <tr>
+          <td><code>x/s 0xADDR</code></td>
+          <td>メモリを文字列として表示</td>
+      </tr>
+      <tr>
+          <td><code>x/wd 0xADDR</code></td>
+          <td>メモリを10進整数として表示（4バイト）</td>
+      </tr>
+      <tr>
+          <td><code>x/8gx 0xADDR</code></td>
+          <td>8個の8バイト単位を16進数で表示</td>
+      </tr>
+      <tr>
+          <td><code>Ctrl + C</code></td>
+          <td>実行中のプログラムを強制中断</td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="核心公式">核心公式
 </h3><ul>
@@ -1675,7 +1675,7 @@
 
 
         <span>
-            最終更新  13, 2026 20:46 &#43;0800
+            最終更新 7月 13, 2026 20:46 &#43;0800
         </span>
     </section></footer>
 

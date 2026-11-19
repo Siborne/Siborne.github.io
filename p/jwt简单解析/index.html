@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" dir="ltr">
+<html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="利用Java作为描述语言，简述对JWT的原理以及使用场景">
 <title>JWT简单解析</title>
 
 <link rel='canonical' href='https://Siborne.top/p/jwt%E7%AE%80%E5%8D%95%E8%A7%A3%E6%9E%90/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="JWT简单解析">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="JWT简单解析">
 <meta property='og:description' content="利用Java作为描述语言，简述对JWT的原理以及使用场景">
 <meta property='og:url' content='https://Siborne.top/p/jwt%E7%AE%80%E5%8D%95%E8%A7%A3%E6%9E%90/'>
 <meta property='og:site_name' content='Siborne'>
@@ -829,26 +829,26 @@ JWT 通过网络传输，若使用 HTTP，极易被中间人窃取。​<strong>
 <hr>
 <h3 id="综合建议">综合建议
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>场景</th>
-					<th>推荐方案</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>普通 Web 应用、移动端 App</td>
-					<td><strong>Access Token + Refresh Token</strong>（平衡安全与性能）</td>
-			</tr>
-			<tr>
-					<td>高安全要求系统（如金融、后台管理）</td>
-					<td><strong>Refresh Token + Redis 黑名单/白名单</strong></td>
-			</tr>
-			<tr>
-					<td>需支持“多设备登录管理”</td>
-					<td>使用 <strong>Redis 白名单 + session_id 标识设备</strong></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>场景</th>
+          <th>推荐方案</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>普通 Web 应用、移动端 App</td>
+          <td><strong>Access Token + Refresh Token</strong>（平衡安全与性能）</td>
+      </tr>
+      <tr>
+          <td>高安全要求系统（如金融、后台管理）</td>
+          <td><strong>Refresh Token + Redis 黑名单/白名单</strong></td>
+      </tr>
+      <tr>
+          <td>需支持“多设备登录管理”</td>
+          <td>使用 <strong>Redis 白名单 + session_id 标识设备</strong></td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>💡 ​<strong>最佳实践</strong>：即使采用黑名单机制，也应保持 Access Token 的短期有效期（如 ≤30 分钟），以限制 Redis 存储压力和潜在攻击窗口。</p>

@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/ja/p/jwt-%E7%B0%A1%E6%98%93%E8%A7%A3%E8%AA%AC/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="JWT 簡易解説">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="JWT 簡易解説">
 <meta property='og:description' content="Java を使って JWT の原理とユースケースを簡潔に説明">
 <meta property='og:url' content='https://Siborne.top/ja/p/jwt-%E7%B0%A1%E6%98%93%E8%A7%A3%E8%AA%AC/'>
 <meta property='og:site_name' content='Siborne'>
@@ -809,26 +809,26 @@ JWT はネットワーク経由で転送されるため、HTTP を使用する�
 <hr>
 <h3 id="総合的な推奨">総合的な推奨
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>シナリオ</th>
-					<th>推奨案</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>一般 Web アプリケーション、モバイルアプリ</td>
-					<td><strong>Access Token + Refresh Token</strong>（セキュリティとパフォーマンスのバランス）</td>
-			</tr>
-			<tr>
-					<td>高いセキュリティ要件のシステム（金融、管理画面）</td>
-					<td><strong>Refresh Token + Redis ブラックリスト/ホワイトリスト</strong></td>
-			</tr>
-			<tr>
-					<td>「マルチデバイスログイン管理」のサポートが必要</td>
-					<td><strong>Redis ホワイトリスト + session_id によるデバイス識別</strong></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>シナリオ</th>
+          <th>推奨案</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>一般 Web アプリケーション、モバイルアプリ</td>
+          <td><strong>Access Token + Refresh Token</strong>（セキュリティとパフォーマンスのバランス）</td>
+      </tr>
+      <tr>
+          <td>高いセキュリティ要件のシステム（金融、管理画面）</td>
+          <td><strong>Refresh Token + Redis ブラックリスト/ホワイトリスト</strong></td>
+      </tr>
+      <tr>
+          <td>「マルチデバイスログイン管理」のサポートが必要</td>
+          <td><strong>Redis ホワイトリスト + session_id によるデバイス識別</strong></td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>💡 <strong>ベストプラクティス</strong>：ブラックリスト機構を採用する場合でも、Access Token の短期有効期限（≤30分）を維持し、Redis ストレージ負荷と潜在的な攻撃ウィンドウを制限すべきです。</p>
@@ -849,7 +849,7 @@ JWT はネットワーク経由で転送されるため、HTTP を使用する�
 
 
         <span>
-            最終更新  13, 2026 20:46 &#43;0800
+            最終更新 7月 13, 2026 20:46 &#43;0800
         </span>
     </section></footer>
 

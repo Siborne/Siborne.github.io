@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/en/p/lru-cache-algorithm-implementation-in-java/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="LRU Cache Algorithm Implementation in Java">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="LRU Cache Algorithm Implementation in Java">
 <meta property='og:description' content="An operating systems interview and exam staple: implementing the LRU cache algorithm in Java">
 <meta property='og:url' content='https://Siborne.top/en/p/lru-cache-algorithm-implementation-in-java/'>
 <meta property='og:site_name' content='Siborne'>
@@ -599,22 +599,22 @@
 <h3 id="ii-data-structure-selection">II. Data Structure Selection
 </h3><p>To achieve O(1) operations, two structures must be combined:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Data Structure</th>
-					<th>Purpose</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>HashMap</strong></td>
-					<td>Quickly look up the corresponding node by <code>key</code> (O(1))</td>
-			</tr>
-			<tr>
-					<td><strong>Doubly Linked List</strong></td>
-					<td>Maintain access order — tail is most recently used, head is least recently used</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Data Structure</th>
+          <th>Purpose</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>HashMap</strong></td>
+          <td>Quickly look up the corresponding node by <code>key</code> (O(1))</td>
+      </tr>
+      <tr>
+          <td><strong>Doubly Linked List</strong></td>
+          <td>Maintain access order — tail is most recently used, head is least recently used</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>A doubly linked list supports O(1) deletion of intermediate nodes (because of the <code>last</code> pointer).</p>
@@ -643,26 +643,26 @@
 <h4 id="2-inner-class-doublelist-doubly-linked-list-wrapper">2. Inner Class <code>DoubleList</code> (Doubly Linked List Wrapper)
 </h4><p>Provides three core operations:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Method</th>
-					<th>Function</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>addNode(node)</code></td>
-					<td>Add a new node to the <strong>tail</strong> (indicating most recently used)</td>
-			</tr>
-			<tr>
-					<td><code>moveNodeToTail(node)</code></td>
-					<td>Move an existing node to the tail (called on access/update)</td>
-			</tr>
-			<tr>
-					<td><code>removeHead()</code></td>
-					<td>Remove the <strong>head node</strong> (least recently used) and return it</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Method</th>
+          <th>Function</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>addNode(node)</code></td>
+          <td>Add a new node to the <strong>tail</strong> (indicating most recently used)</td>
+      </tr>
+      <tr>
+          <td><code>moveNodeToTail(node)</code></td>
+          <td>Move an existing node to the tail (called on access/update)</td>
+      </tr>
+      <tr>
+          <td><code>removeHead()</code></td>
+          <td>Remove the <strong>head node</strong> (least recently used) and return it</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>Edge cases to watch for:</p>
@@ -697,7 +697,7 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">exists</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Move</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="kd">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="nf">tail</span><span class="w"> </span><span class="p">(</span><span class="n">mark</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">recently</span><span class="w"> </span><span class="n">used</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Move</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="nf">tail</span><span class="w"> </span><span class="p">(</span><span class="n">mark</span><span class="w"> </span><span class="n">as</span><span class="w"> </span><span class="n">recently</span><span class="w"> </span><span class="n">used</span><span class="p">);</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">-</span><span class="n">1</span><span class="p">;</span><span class="w">
@@ -720,12 +720,12 @@
 </span></code></pre></td>
 <td class="lntd">
 <pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">key</span><span class="w"> </span><span class="n">already</span><span class="w"> </span><span class="n">exists</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Update</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">move</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="kd">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">tail</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Update</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">move</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">node</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">tail</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">cache</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="n">full</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="n">Remove</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">head</span><span class="w"> </span><span class="nf">node</span><span class="w"> </span><span class="p">(</span><span class="n">least</span><span class="w"> </span><span class="n">recently</span><span class="w"> </span><span class="n">used</span><span class="p">)</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">remove</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="n">from</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">map</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">}</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Create</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="kd">to</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="n">tail</span><span class="p">;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="n">Create</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">node</span><span class="p">,</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="n">and</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="n">tail</span><span class="p">;</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
 </span></span></span></code></pre></td></tr></table>
 </div>

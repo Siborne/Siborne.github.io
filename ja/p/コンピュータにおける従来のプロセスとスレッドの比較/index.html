@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/ja/p/%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%BE%93%E6%9D%A5%E3%81%AE%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%81%A8%E3%82%B9%E3%83%AC%E3%83%83%E3%83%89%E3%81%AE%E6%AF%94%E8%BC%83/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="コンピュータにおける従来のプロセスとスレッドの比較">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="コンピュータにおける従来のプロセスとスレッドの比較">
 <meta property='og:description' content="オペレーティングシステム関連知識、プロセスとスレッドの比較">
 <meta property='og:url' content='https://Siborne.top/ja/p/%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%81%AB%E3%81%8A%E3%81%91%E3%82%8B%E5%BE%93%E6%9D%A5%E3%81%AE%E3%83%97%E3%83%AD%E3%82%BB%E3%82%B9%E3%81%A8%E3%82%B9%E3%83%AC%E3%83%83%E3%83%89%E3%81%AE%E6%AF%94%E8%BC%83/'>
 <meta property='og:site_name' content='Siborne'>
@@ -580,30 +580,30 @@
 <hr>
 <h2 id="二スケジューリングメカニズム">二、スケジューリングメカニズム
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>項目</th>
-					<th>プロセス</th>
-					<th>スレッド</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>スケジューリング単位</td>
-					<td>OS はプロセスを<strong>リソース割り当て単位</strong>とする</td>
-					<td>OS はスレッドを<strong>CPU スケジューリング単位</strong>とする</td>
-			</tr>
-			<tr>
-					<td>コンテキストスイッチ</td>
-					<td>完全な切り替えが必要：仮想メモリ、レジスタ、ファイル記述子など → <strong>オーバーヘッド大</strong></td>
-					<td>スレッドのプライベートデータのみ切り替え（スタック、レジスタ、PC） → <strong>オーバーヘッド小</strong></td>
-			</tr>
-			<tr>
-					<td>スケジューリング方式</td>
-					<td>カーネルスケジューリング、タイムスライスローテーション、プリエンプティブ実行</td>
-					<td>同様にカーネルスケジューリング（または一部ユーザーモード実装）</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>項目</th>
+          <th>プロセス</th>
+          <th>スレッド</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>スケジューリング単位</td>
+          <td>OS はプロセスを<strong>リソース割り当て単位</strong>とする</td>
+          <td>OS はスレッドを<strong>CPU スケジューリング単位</strong>とする</td>
+      </tr>
+      <tr>
+          <td>コンテキストスイッチ</td>
+          <td>完全な切り替えが必要：仮想メモリ、レジスタ、ファイル記述子など → <strong>オーバーヘッド大</strong></td>
+          <td>スレッドのプライベートデータのみ切り替え（スタック、レジスタ、PC） → <strong>オーバーヘッド小</strong></td>
+      </tr>
+      <tr>
+          <td>スケジューリング方式</td>
+          <td>カーネルスケジューリング、タイムスライスローテーション、プリエンプティブ実行</td>
+          <td>同様にカーネルスケジューリング（または一部ユーザーモード実装）</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="三並行性と通信">三、並行性と通信
@@ -626,58 +626,58 @@
 <hr>
 <h2 id="四リソース所有状況">四、リソース所有状況
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>リソース種類</th>
-					<th>プロセス</th>
-					<th>スレッド</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>仮想メモリ空間</td>
-					<td>独立</td>
-					<td>所属プロセスのメモリを共有</td>
-			</tr>
-			<tr>
-					<td>ファイル記述子/ハンドル</td>
-					<td>独立</td>
-					<td>共有</td>
-			</tr>
-			<tr>
-					<td>シグナルハンドラ</td>
-					<td>独立</td>
-					<td>共有（スレッド固有の動作設定可）</td>
-			</tr>
-			<tr>
-					<td>スタック、レジスタ、PC</td>
-					<td>（各プロセスに少なくとも1つのメインスレッドあり）</td>
-					<td>各スレッドが独立して所有</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>リソース種類</th>
+          <th>プロセス</th>
+          <th>スレッド</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>仮想メモリ空間</td>
+          <td>独立</td>
+          <td>所属プロセスのメモリを共有</td>
+      </tr>
+      <tr>
+          <td>ファイル記述子/ハンドル</td>
+          <td>独立</td>
+          <td>共有</td>
+      </tr>
+      <tr>
+          <td>シグナルハンドラ</td>
+          <td>独立</td>
+          <td>共有（スレッド固有の動作設定可）</td>
+      </tr>
+      <tr>
+          <td>スタック、レジスタ、PC</td>
+          <td>（各プロセスに少なくとも1つのメインスレッドあり）</td>
+          <td>各スレッドが独立して所有</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="五システムオーバーヘッド比較">五、システムオーバーヘッド比較
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>操作</th>
-					<th>プロセス</th>
-					<th>スレッド</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>作成/破棄</td>
-					<td>MB 級メモリの割り当て/回収、多数のリソース初期化必要 → <strong>オーバーヘッド大</strong>（システムコール関与）</td>
-					<td>KB 級スタック空間と少量のメタデータの割り当てのみ → <strong>オーバーヘッド小</strong>（ユーザーモードで実装可）</td>
-			</tr>
-			<tr>
-					<td>切り替えコスト</td>
-					<td>高（完全なコンテキストスイッチ）</td>
-					<td>低（プライベートレジスタとスタックのみ切り替え）</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>操作</th>
+          <th>プロセス</th>
+          <th>スレッド</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>作成/破棄</td>
+          <td>MB 級メモリの割り当て/回収、多数のリソース初期化必要 → <strong>オーバーヘッド大</strong>（システムコール関与）</td>
+          <td>KB 級スタック空間と少量のメタデータの割り当てのみ → <strong>オーバーヘッド小</strong>（ユーザーモードで実装可）</td>
+      </tr>
+      <tr>
+          <td>切り替えコスト</td>
+          <td>高（完全なコンテキストスイッチ）</td>
+          <td>低（プライベートレジスタとスタックのみ切り替え）</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="六まとめ">六、まとめ
@@ -704,7 +704,7 @@
 
 
         <span>
-            最終更新  13, 2026 20:46 &#43;0800
+            最終更新 7月 13, 2026 20:46 &#43;0800
         </span>
     </section></footer>
 

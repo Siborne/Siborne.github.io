@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" dir="ltr">
+<html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="操作系统，面试笔试常考，基于Java实现的 LRU 缓存算法">
 <title>LRU 缓存算法的实现</title>
 
 <link rel='canonical' href='https://Siborne.top/p/lru-%E7%BC%93%E5%AD%98%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%9E%E7%8E%B0/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="LRU 缓存算法的实现">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="LRU 缓存算法的实现">
 <meta property='og:description' content="操作系统，面试笔试常考，基于Java实现的 LRU 缓存算法">
 <meta property='og:url' content='https://Siborne.top/p/lru-%E7%BC%93%E5%AD%98%E7%AE%97%E6%B3%95%E7%9A%84%E5%AE%9E%E7%8E%B0/'>
 <meta property='og:site_name' content='Siborne'>
@@ -619,22 +619,22 @@
 <h3 id="二数据结构选择">二、数据结构选择
 </h3><p>为了实现 O(1) 的操作，需结合两种结构：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>数据结构</th>
-					<th>作用</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>HashMap</strong></td>
-					<td>快速通过<code>key</code>查找对应的节点（O(1)）</td>
-			</tr>
-			<tr>
-					<td><strong>双向链表（Doubly Linked List）</strong></td>
-					<td>维护访问顺序 —— 链表尾部为最近使用，头部为最久未使用</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>数据结构</th>
+          <th>作用</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>HashMap</strong></td>
+          <td>快速通过<code>key</code>查找对应的节点（O(1)）</td>
+      </tr>
+      <tr>
+          <td><strong>双向链表（Doubly Linked List）</strong></td>
+          <td>维护访问顺序 —— 链表尾部为最近使用，头部为最久未使用</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>双向链表支持 O(1) 删除中间节点（因为有 <code>last</code> 指针）。</p>
@@ -663,26 +663,26 @@
 <h4 id="2-内部类-doublelist双向链表封装">2. 内部类 <code>DoubleList</code>（双向链表封装）
 </h4><p>提供三个核心操作：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>方法</th>
-					<th>功能</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>addNode(node)</code></td>
-					<td>将新节点加到<strong>尾部</strong>（表示最新使用）</td>
-			</tr>
-			<tr>
-					<td><code>moveNodeToTail(node)</code></td>
-					<td>将已有节点移到尾部（被访问/更新时调用）</td>
-			</tr>
-			<tr>
-					<td><code>removeHead()</code></td>
-					<td>移除<strong>头部节点</strong>（最久未使用），返回该节点</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>方法</th>
+          <th>功能</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>addNode(node)</code></td>
+          <td>将新节点加到<strong>尾部</strong>（表示最新使用）</td>
+      </tr>
+      <tr>
+          <td><code>moveNodeToTail(node)</code></td>
+          <td>将已有节点移到尾部（被访问/更新时调用）</td>
+      </tr>
+      <tr>
+          <td><code>removeHead()</code></td>
+          <td>移除<strong>头部节点</strong>（最久未使用），返回该节点</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>注意边界情况：</p>

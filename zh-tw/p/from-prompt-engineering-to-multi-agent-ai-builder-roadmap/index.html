@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/zh-tw/p/from-prompt-engineering-to-multi-agent-ai-builder-roadmap/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="Beyond LLM：從提示詞工程到多智能體的 AI Builder 全景路線圖">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="Beyond LLM：從提示詞工程到多智能體的 AI Builder 全景路線圖">
 <meta property='og:description' content="從 Stanford Beyond LLM 課程出發，系統梳理 Prompt Engineering、RAG、Fine-Tuning、Agentic Workflow 到 Multi-Agent 的完整技術棧，幫你建立 AI 工程化的全景認知框架。">
 <meta property='og:url' content='https://Siborne.top/zh-tw/p/from-prompt-engineering-to-multi-agent-ai-builder-roadmap/'>
 <meta property='og:site_name' content='Siborne'>
@@ -635,30 +635,30 @@
 <p>如果你只會用 Base Model，在商業場景上一定會撞牆。ChatGPT 剛出來的時候，沒有聯網功能，沒有辦法呼叫工具，充其量就是一個聰明的問答機器人，不能實際完成一件事。</p>
 <p>Stanford 教授整理了 Base Model 的幾個常見限制：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>限制</th>
-					<th>說明</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>缺乏領域知識</strong></td>
-					<td>你的公司資料、內部文件、產品規格，Base Model 一概不知</td>
-			</tr>
-			<tr>
-					<td><strong>資訊滯後</strong></td>
-					<td>模型不可能每幾個月重訓一次，新詞、新事件、新公司它都不認識</td>
-			</tr>
-			<tr>
-					<td><strong>輸出不可控</strong></td>
-					<td>LLM 是機率性輸出，同樣的 Prompt 跑兩次結果可能不同。在聊天場景 OK，但在生產環境可能造成嚴重後果</td>
-			</tr>
-			<tr>
-					<td><strong>長上下文退化</strong></td>
-					<td>Context 太長時模型表現顯著下降，存在「Lost in the Middle」現象——即使資訊就在上下文中，模型也可能找不到</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>限制</th>
+          <th>說明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>缺乏領域知識</strong></td>
+          <td>你的公司資料、內部文件、產品規格，Base Model 一概不知</td>
+      </tr>
+      <tr>
+          <td><strong>資訊滯後</strong></td>
+          <td>模型不可能每幾個月重訓一次，新詞、新事件、新公司它都不認識</td>
+      </tr>
+      <tr>
+          <td><strong>輸出不可控</strong></td>
+          <td>LLM 是機率性輸出，同樣的 Prompt 跑兩次結果可能不同。在聊天場景 OK，但在生產環境可能造成嚴重後果</td>
+      </tr>
+      <tr>
+          <td><strong>長上下文退化</strong></td>
+          <td>Context 太長時模型表現顯著下降，存在「Lost in the Middle」現象——即使資訊就在上下文中，模型也可能找不到</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p><strong>關鍵洞察</strong>：這四個限制不是獨立存在的——它們會相互放大。比如「資訊滯後」遇上「輸出不可控」，意味著模型可能用自信的語氣說出過時錯誤資訊，而你很難一眼識別。理解這四個限制，是後面學 RAG、Agentic Workflow 的底層動機——每項技術本質上都在解決其中一個或多個限制。</p>
@@ -718,25 +718,25 @@
 </blockquote>
 <p>舉個例子——寫客戶投訴回信：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>方式</th>
-					<th>做法</th>
-					<th>問題</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>單 Prompt</strong></td>
-					<td>「讀這封投訴信，寫一封專業回信」</td>
-					<td>黑盒子，輸出有問題也不知道調整哪裡</td>
-			</tr>
-			<tr>
-					<td><strong>Chaining（3 步）</strong></td>
-					<td>① 抽取客戶抱怨點 → ② 用抽取的問題起草大綱 → ③ 用大綱寫完整回信</td>
-					<td>每一步可獨立測試、獨立 Debug</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>方式</th>
+          <th>做法</th>
+          <th>問題</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>單 Prompt</strong></td>
+          <td>「讀這封投訴信，寫一封專業回信」</td>
+          <td>黑盒子，輸出有問題也不知道調整哪裡</td>
+      </tr>
+      <tr>
+          <td><strong>Chaining（3 步）</strong></td>
+          <td>① 抽取客戶抱怨點 → ② 用抽取的問題起草大綱 → ③ 用大綱寫完整回信</td>
+          <td>每一步可獨立測試、獨立 Debug</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>Chaining 不僅讓模型表現更好，也賦予你 <strong>Observability（可觀測性）</strong>——你能知道 LLM 在做什麼、哪個環節出了問題。</p>
 <blockquote>
@@ -823,20 +823,20 @@
 <p>RAG 主要做一件事：<strong>給 LLM 外部資料當參考</strong>。而 Agent 把 RAG 當作眾多工具之一，還能呼叫外部 API、維護記憶、執行多步驟決策。</p>
 <p>舉個退訂單的例子：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>場景</th>
-					<th>RAG 能做的</th>
-					<th>Agent 能做的</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>「我想退這筆訂單」</td>
-					<td>丟給你退費政策文件</td>
-					<td>用 RAG 檢索政策 → 主動問訂單編號 → 用 Tool 查訂單 → 確認退費 → 告知 3-5 個工作天到帳</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>場景</th>
+          <th>RAG 能做的</th>
+          <th>Agent 能做的</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>「我想退這筆訂單」</td>
+          <td>丟給你退費政策文件</td>
+          <td>用 RAG 檢索政策 → 主動問訂單編號 → 用 Tool 查訂單 → 確認退費 → 告知 3-5 個工作天到帳</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p><strong>RAG 是工具，Agent 是使用 RAG 這個工具的系統。</strong></p>
@@ -847,35 +847,35 @@
 <h3 id="工程心態的四重轉變">工程心態的四重轉變
 </h3><p>要打造 Agentic Workflow，你的工程心態需要先在四個維度上翻轉：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>維度</th>
-					<th>傳統軟體</th>
-					<th>Agentic AI 軟體</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>資料</strong></td>
-					<td>結構化資料（JSON、資料庫、表單）</td>
-					<td>自由文本、圖片、音訊——無固定格式</td>
-			</tr>
-			<tr>
-					<td><strong>邏輯</strong></td>
-					<td><strong>Deterministic（確定性的）</strong>：同樣的輸入永遠給同樣的輸出</td>
-					<td><strong>Fuzzy（模糊性的）</strong>：同樣輸入可能產生不同輸出</td>
-			</tr>
-			<tr>
-					<td><strong>架構心態</strong></td>
-					<td>精確控制每一步執行路徑，像寫 Microservices</td>
-					<td><strong>Think like a manager</strong>：給 AI 目標和限制，讓它自己決定怎麼做</td>
-			</tr>
-			<tr>
-					<td><strong>測試</strong></td>
-					<td>確定性測試，跑一百次結果一樣</td>
-					<td>迭代探索式測試，模型對 Context 敏感，無法窮舉</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>維度</th>
+          <th>傳統軟體</th>
+          <th>Agentic AI 軟體</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>資料</strong></td>
+          <td>結構化資料（JSON、資料庫、表單）</td>
+          <td>自由文本、圖片、音訊——無固定格式</td>
+      </tr>
+      <tr>
+          <td><strong>邏輯</strong></td>
+          <td><strong>Deterministic（確定性的）</strong>：同樣的輸入永遠給同樣的輸出</td>
+          <td><strong>Fuzzy（模糊性的）</strong>：同樣輸入可能產生不同輸出</td>
+      </tr>
+      <tr>
+          <td><strong>架構心態</strong></td>
+          <td>精確控制每一步執行路徑，像寫 Microservices</td>
+          <td><strong>Think like a manager</strong>：給 AI 目標和限制，讓它自己決定怎麼做</td>
+      </tr>
+      <tr>
+          <td><strong>測試</strong></td>
+          <td>確定性測試，跑一百次結果一樣</td>
+          <td>迭代探索式測試，模型對 Context 敏感，無法窮舉</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>第一條落地原則隨之而來：</p>
 <blockquote>
@@ -907,30 +907,30 @@
 </ul>
 <h3 id="agent-自主性的三層分級">Agent 自主性的三層分級
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>層級</th>
-					<th>描述</th>
-					<th>特點</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Level 1: Hardcoded Steps</strong></td>
-					<td>步驟全部寫死，按順序走</td>
-					<td>安全可預測，但僵硬</td>
-			</tr>
-			<tr>
-					<td><strong>Level 2: Hardcoded Tools + 自主步驟</strong></td>
-					<td>給 Agent 一組工具，讓它自己決定執行順序</td>
-					<td><strong>目前最常見的 Production Setup</strong>，教授推薦的起點</td>
-			</tr>
-			<tr>
-					<td><strong>Level 3: Fully Autonomous</strong></td>
-					<td>自己決定步驟，甚至自己建立工具</td>
-					<td>能力最強，風險最高——誤判可能導致嚴重損失</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>層級</th>
+          <th>描述</th>
+          <th>特點</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Level 1: Hardcoded Steps</strong></td>
+          <td>步驟全部寫死，按順序走</td>
+          <td>安全可預測，但僵硬</td>
+      </tr>
+      <tr>
+          <td><strong>Level 2: Hardcoded Tools + 自主步驟</strong></td>
+          <td>給 Agent 一組工具，讓它自己決定執行順序</td>
+          <td><strong>目前最常見的 Production Setup</strong>，教授推薦的起點</td>
+      </tr>
+      <tr>
+          <td><strong>Level 3: Fully Autonomous</strong></td>
+          <td>自己決定步驟，甚至自己建立工具</td>
+          <td>能力最強，風險最高——誤判可能導致嚴重損失</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p><strong>學習提示</strong>：如果你是第一次搭建 Agent，務必從 Level 2 開始。Level 1 太僵硬，遇到預期外的情況就會卡住；Level 3 太危險，生產環境不可控。Level 2 的甜點在於——<strong>你控制「工具範圍」，Agent 控制「執行順序」</strong>。等你對 Level 2 完全熟練、Eval 系統也建立好之後，再考慮往 Level 3 探索。</p>
@@ -1005,35 +1005,35 @@
 <h3 id="實操用-travel-agent-的禮貌度舉個例子">實操：用 Travel Agent 的「禮貌度」舉個例子
 </h3><p>教授用 Travel Agent 的禮貌度評估完整演示了四步流程：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>步驟</th>
-					<th>內容</th>
-					<th>為什麼不能省</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Step 1: Error Analysis</strong></td>
-					<td>從 1000 個使用者對話中抽 20 個，人工逐條讀</td>
-					<td>你必須先知道問題長什麼樣，才能設計對的評估</td>
-			</tr>
-			<tr>
-					<td><strong>Step 2: Design Eval</strong></td>
-					<td>用 LLM-as-Judge + 禮貌度 Rubric</td>
-					<td>把 Step 1 發現的問題翻譯成評分標準</td>
-			</tr>
-			<tr>
-					<td><strong>Step 3: A/B Test (模型)</strong></td>
-					<td>固定 Prompt，換底層模型，跑同一批對話，Judge 評分</td>
-					<td>看哪個模型禮貌度更高</td>
-			</tr>
-			<tr>
-					<td><strong>Step 4: A/B Test (Prompt)</strong></td>
-					<td>固定模型，改 Prompt 措辭，看一個詞的差距影響多大</td>
-					<td>微小的 Prompt 變化可能帶來顯著差異</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>步驟</th>
+          <th>內容</th>
+          <th>為什麼不能省</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Step 1: Error Analysis</strong></td>
+          <td>從 1000 個使用者對話中抽 20 個，人工逐條讀</td>
+          <td>你必須先知道問題長什麼樣，才能設計對的評估</td>
+      </tr>
+      <tr>
+          <td><strong>Step 2: Design Eval</strong></td>
+          <td>用 LLM-as-Judge + 禮貌度 Rubric</td>
+          <td>把 Step 1 發現的問題翻譯成評分標準</td>
+      </tr>
+      <tr>
+          <td><strong>Step 3: A/B Test (模型)</strong></td>
+          <td>固定 Prompt，換底層模型，跑同一批對話，Judge 評分</td>
+          <td>看哪個模型禮貌度更高</td>
+      </tr>
+      <tr>
+          <td><strong>Step 4: A/B Test (Prompt)</strong></td>
+          <td>固定模型，改 Prompt 措辭，看一個詞的差距影響多大</td>
+          <td>微小的 Prompt 變化可能帶來顯著差異</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>核心原則：<strong>先人工掃出問題，再設計自動化評估；且模型和 Prompt 這兩個變數一次只動一個。</strong></p>
 <blockquote>
@@ -1066,40 +1066,40 @@
 </div>
 </div><h3 id="step-2-為每一步選擇工具">Step 2: 為每一步選擇工具
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>步驟</th>
-					<th>工具選擇</th>
-					<th>原因</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>① 資訊抽取</td>
-					<td>LLM 單次 API 呼叫</td>
-					<td>純文本理解，無需外部工具</td>
-			</tr>
-			<tr>
-					<td>② 查/改資料庫</td>
-					<td>Custom Tool 或 MCP Server</td>
-					<td>需要與外部系統互動</td>
-			</tr>
-			<tr>
-					<td>③ 政策檢查</td>
-					<td>RAG</td>
-					<td>政策文件會更新，需要高效檢索</td>
-			</tr>
-			<tr>
-					<td>④ 起草回信</td>
-					<td>LLM</td>
-					<td>綜合前幾步資訊產生自然語言</td>
-			</tr>
-			<tr>
-					<td>⑤ 發送郵件</td>
-					<td>Email Tool</td>
-					<td>呼叫外部郵件服務</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>步驟</th>
+          <th>工具選擇</th>
+          <th>原因</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>① 資訊抽取</td>
+          <td>LLM 單次 API 呼叫</td>
+          <td>純文本理解，無需外部工具</td>
+      </tr>
+      <tr>
+          <td>② 查/改資料庫</td>
+          <td>Custom Tool 或 MCP Server</td>
+          <td>需要與外部系統互動</td>
+      </tr>
+      <tr>
+          <td>③ 政策檢查</td>
+          <td>RAG</td>
+          <td>政策文件會更新，需要高效檢索</td>
+      </tr>
+      <tr>
+          <td>④ 起草回信</td>
+          <td>LLM</td>
+          <td>綜合前幾步資訊產生自然語言</td>
+      </tr>
+      <tr>
+          <td>⑤ 發送郵件</td>
+          <td>Email Tool</td>
+          <td>呼叫外部郵件服務</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>判斷方法很簡單：<strong>先問自己每步是 Fuzzy 還是 Deterministic，再決定用什麼工具。</strong></p>
 <p>這就是 AI Builder 真實在做的工作——<strong>知道每個工具和技術的邊界，然後組合出你需要的方案。</strong></p>
@@ -1143,22 +1143,22 @@
 </h2><h3 id="為什麼需要-multi-agent">為什麼需要 Multi-Agent？
 </h3><p>單個 Agent 已經能拆步驟、呼叫工具、做 RAG、寫郵件——似乎夠用了。Multi-Agent 的存在理由主要有兩個：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>理由</th>
-					<th>說明</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>平行處理（Parallel Processing）</strong></td>
-					<td>訂機票時，找航班、找飯店、查天氣——三件事完全可以同時進行。單 Agent 只能序列化，Multi-Agent 可以三個 Specialized Agent 同時跑</td>
-			</tr>
-			<tr>
-					<td><strong>可復用性（Reusability）</strong></td>
-					<td>公司裡的 Design Agent 可以給行銷團隊用，也可以給產品團隊用</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>理由</th>
+          <th>說明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>平行處理（Parallel Processing）</strong></td>
+          <td>訂機票時，找航班、找飯店、查天氣——三件事完全可以同時進行。單 Agent 只能序列化，Multi-Agent 可以三個 Specialized Agent 同時跑</td>
+      </tr>
+      <tr>
+          <td><strong>可復用性（Reusability）</strong></td>
+          <td>公司裡的 Design Agent 可以給行銷團隊用，也可以給產品團隊用</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>但設計原則是：<strong>如果一個 Agent 就能解決的問題，硬上 Multi-Agent 只會徒增複雜度。能簡單就簡單，不要過度設計。</strong></p>
 <blockquote>
@@ -1177,25 +1177,25 @@
 </ul>
 <p>兩種互動模式：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>模式</th>
-					<th>運作方式</th>
-					<th>適用場景</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Hierarchical（層級式）</strong></td>
-					<td>使用者只跟 Orchestrator 講話，由它派工給下層 Agent</td>
-					<td>使用者側——「我要出門了」，Orchestrator 自己去協調燈光、保全、溫控</td>
-			</tr>
-			<tr>
-					<td><strong>Flat（扁平式）</strong></td>
-					<td>Agent 之間直接互通，沒有中間人</td>
-					<td>後台——溫控 Agent 和能源管理 Agent 直接溝通，省掉每次過 Orchestrator 的成本</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>模式</th>
+          <th>運作方式</th>
+          <th>適用場景</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Hierarchical（層級式）</strong></td>
+          <td>使用者只跟 Orchestrator 講話，由它派工給下層 Agent</td>
+          <td>使用者側——「我要出門了」，Orchestrator 自己去協調燈光、保全、溫控</td>
+      </tr>
+      <tr>
+          <td><strong>Flat（扁平式）</strong></td>
+          <td>Agent 之間直接互通，沒有中間人</td>
+          <td>後台——溫控 Agent 和能源管理 Agent 直接溝通，省掉每次過 Orchestrator 的成本</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>當 Agent 之間互相通訊時——本質上就是 <strong>MCP Protocol</strong>。<strong>你把 Agent 當作 Tool，就像把 API 當作 Tool 一樣。</strong> 每個 Agent 對外暴露一組 Tool-like 介面，其他 Agent 像呼叫工具一樣呼叫它。</p>
 <p>這個心態一旦想通，Multi-Agent 就不再神秘——它只是把你已經懂的東西，多疊一層。</p>
@@ -1213,40 +1213,40 @@
 <h2 id="七總結你的-ai-學習全景路線圖">七、總結：你的 AI 學習全景路線圖
 </h2><p>這篇文章從基礎模型的限制出發，逐層展開了增強 LLM 能力的完整技術棧：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>層級</th>
-					<th>技術</th>
-					<th>核心要點</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>L1</strong></td>
-					<td><strong>Prompt Engineering</strong></td>
-					<td>成本最低，優先使用。重點在 Chaining 和 Testing，是每個工程師的基本功</td>
-			</tr>
-			<tr>
-					<td><strong>L2</strong></td>
-					<td><strong>Fine-Tuning</strong></td>
-					<td>除非處理法律、科學等高精度領域，或者興趣使然，否則別輕易碰。成本高、時效性差、Prompt Engineering 通常就夠了</td>
-			</tr>
-			<tr>
-					<td><strong>L3</strong></td>
-					<td><strong>RAG</strong></td>
-					<td>幫模型補知識的標準解法。做 AI 產品基本一定會碰到——Embedding → Vector DB → Retrieval → Generation</td>
-			</tr>
-			<tr>
-					<td><strong>L4</strong></td>
-					<td><strong>Agentic Workflow</strong></td>
-					<td>從強化單模型到系統設計。核心是心態轉變：從 Deterministic Engineering 到 Fuzzy Engineering，做 Task Decomposition，建 Evaluation 系統</td>
-			</tr>
-			<tr>
-					<td><strong>L5</strong></td>
-					<td><strong>Multi-Agent</strong></td>
-					<td>把 Agent 當 Tool，彼此協作。提升速度（平行）和復用性。但記住：能簡單就不要複雜</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>層級</th>
+          <th>技術</th>
+          <th>核心要點</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>L1</strong></td>
+          <td><strong>Prompt Engineering</strong></td>
+          <td>成本最低，優先使用。重點在 Chaining 和 Testing，是每個工程師的基本功</td>
+      </tr>
+      <tr>
+          <td><strong>L2</strong></td>
+          <td><strong>Fine-Tuning</strong></td>
+          <td>除非處理法律、科學等高精度領域，或者興趣使然，否則別輕易碰。成本高、時效性差、Prompt Engineering 通常就夠了</td>
+      </tr>
+      <tr>
+          <td><strong>L3</strong></td>
+          <td><strong>RAG</strong></td>
+          <td>幫模型補知識的標準解法。做 AI 產品基本一定會碰到——Embedding → Vector DB → Retrieval → Generation</td>
+      </tr>
+      <tr>
+          <td><strong>L4</strong></td>
+          <td><strong>Agentic Workflow</strong></td>
+          <td>從強化單模型到系統設計。核心是心態轉變：從 Deterministic Engineering 到 Fuzzy Engineering，做 Task Decomposition，建 Evaluation 系統</td>
+      </tr>
+      <tr>
+          <td><strong>L5</strong></td>
+          <td><strong>Multi-Agent</strong></td>
+          <td>把 Agent 當 Tool，彼此協作。提升速度（平行）和復用性。但記住：能簡單就不要複雜</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>有了這套認知框架，你就不會盲目跟風——看到別人做 Multi-Agent 就跟著做，看到別人聊 Fine-Tuning 就覺得酷。<strong>從實作出發</strong>：看看你生活或工作中有什麼痛點，從痛點出發去思考解決方案。在這個過程中，你自然會發現需要學會哪些技術，從而高效地規劃自己的學習路線。</p>
 <blockquote>

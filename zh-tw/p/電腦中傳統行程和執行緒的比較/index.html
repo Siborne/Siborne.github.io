@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/zh-tw/p/%E9%9B%BB%E8%85%A6%E4%B8%AD%E5%82%B3%E7%B5%B1%E8%A1%8C%E7%A8%8B%E5%92%8C%E5%9F%B7%E8%A1%8C%E7%B7%92%E7%9A%84%E6%AF%94%E8%BC%83/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="電腦中傳統行程和執行緒的比較">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="電腦中傳統行程和執行緒的比較">
 <meta property='og:description' content="作業系統相關知識，行程與執行緒比較">
 <meta property='og:url' content='https://Siborne.top/zh-tw/p/%E9%9B%BB%E8%85%A6%E4%B8%AD%E5%82%B3%E7%B5%B1%E8%A1%8C%E7%A8%8B%E5%92%8C%E5%9F%B7%E8%A1%8C%E7%B7%92%E7%9A%84%E6%AF%94%E8%BC%83/'>
 <meta property='og:site_name' content='Siborne'>
@@ -580,30 +580,30 @@
 <hr>
 <h2 id="二排程機制">二、排程機制
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>專案</th>
-					<th>行程</th>
-					<th>執行緒</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>排程單位</td>
-					<td>作業系統以行程為<strong>資源分配單位</strong></td>
-					<td>作業系統以執行緒為<strong>CPU排程單位</strong></td>
-			</tr>
-			<tr>
-					<td>上下文切換</td>
-					<td>需完整切換：虛擬記憶體、暫存器、檔案描述符等 → <strong>開銷大</strong></td>
-					<td>僅切換執行緒私有資料（棧、暫存器、PC） → <strong>開銷小</strong></td>
-			</tr>
-			<tr>
-					<td>排程方式</td>
-					<td>核心排程，時間片輪轉、搶佔式執行</td>
-					<td>同樣由核心排程（或部分使用者態實現）</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>專案</th>
+          <th>行程</th>
+          <th>執行緒</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>排程單位</td>
+          <td>作業系統以行程為<strong>資源分配單位</strong></td>
+          <td>作業系統以執行緒為<strong>CPU排程單位</strong></td>
+      </tr>
+      <tr>
+          <td>上下文切換</td>
+          <td>需完整切換：虛擬記憶體、暫存器、檔案描述符等 → <strong>開銷大</strong></td>
+          <td>僅切換執行緒私有資料（棧、暫存器、PC） → <strong>開銷小</strong></td>
+      </tr>
+      <tr>
+          <td>排程方式</td>
+          <td>核心排程，時間片輪轉、搶佔式執行</td>
+          <td>同樣由核心排程（或部分使用者態實現）</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="三併發與通訊">三、併發與通訊
@@ -626,58 +626,58 @@
 <hr>
 <h2 id="四資源擁有情況">四、資源擁有情況
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>資源型別</th>
-					<th>行程</th>
-					<th>執行緒</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>虛擬記憶體空間</td>
-					<td>獨立</td>
-					<td>共享所屬行程的記憶體</td>
-			</tr>
-			<tr>
-					<td>檔案描述符/控制代碼</td>
-					<td>獨立</td>
-					<td>共享</td>
-			</tr>
-			<tr>
-					<td>訊號處理器</td>
-					<td>獨立</td>
-					<td>共享（但可設定執行緒特定行為）</td>
-			</tr>
-			<tr>
-					<td>棧、暫存器、PC</td>
-					<td>（每個行程至少一個主執行緒有）</td>
-					<td>每個執行緒獨立擁有</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>資源型別</th>
+          <th>行程</th>
+          <th>執行緒</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>虛擬記憶體空間</td>
+          <td>獨立</td>
+          <td>共享所屬行程的記憶體</td>
+      </tr>
+      <tr>
+          <td>檔案描述符/控制代碼</td>
+          <td>獨立</td>
+          <td>共享</td>
+      </tr>
+      <tr>
+          <td>訊號處理器</td>
+          <td>獨立</td>
+          <td>共享（但可設定執行緒特定行為）</td>
+      </tr>
+      <tr>
+          <td>棧、暫存器、PC</td>
+          <td>（每個行程至少一個主執行緒有）</td>
+          <td>每個執行緒獨立擁有</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="五系統開銷對比">五、系統開銷對比
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>操作</th>
-					<th>行程</th>
-					<th>執行緒</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>建立/銷燬</td>
-					<td>需分配/回收 MB 級記憶體，初始化大量資源 → <strong>開銷大</strong>（涉及系統呼叫）</td>
-					<td>僅需分配 KB 級棧空間和少量元資料 → <strong>開銷小</strong>（可在使用者態實現）</td>
-			</tr>
-			<tr>
-					<td>切換成本</td>
-					<td>高（完整上下文切換）</td>
-					<td>低（僅切換私有暫存器和棧）</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>操作</th>
+          <th>行程</th>
+          <th>執行緒</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>建立/銷燬</td>
+          <td>需分配/回收 MB 級記憶體，初始化大量資源 → <strong>開銷大</strong>（涉及系統呼叫）</td>
+          <td>僅需分配 KB 級棧空間和少量元資料 → <strong>開銷小</strong>（可在使用者態實現）</td>
+      </tr>
+      <tr>
+          <td>切換成本</td>
+          <td>高（完整上下文切換）</td>
+          <td>低（僅切換私有暫存器和棧）</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="六總結">六、總結

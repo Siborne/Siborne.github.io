@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/en/p/codex-app-complete-guide/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="Codex APP Complete Guide: From Installation to Automation">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="Codex APP Complete Guide: From Installation to Automation">
 <meta property='og:description' content="A comprehensive walkthrough of Codex APP: sandbox permissions, parallel projects, GPT Image generation, plan mode, Git Worktree, cloud execution, Skills/MCP, scheduled automation, and Computer Use.">
 <meta property='og:url' content='https://Siborne.top/en/p/codex-app-complete-guide/'>
 <meta property='og:site_name' content='Siborne'>
@@ -701,54 +701,54 @@
 </h3><p>Codex&rsquo;s permission system revolves entirely around the <strong>Sandbox</strong> — a textbook Harness Engineering implementation that constrains AI capabilities at the OS level.</p>
 <p><strong>Default restrictions:</strong></p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Restriction</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>In-sandbox files</td>
-					<td><strong>Direct read/write</strong> by default, no per-file approval needed</td>
-			</tr>
-			<tr>
-					<td>Out-of-sandbox files</td>
-					<td><strong>Blocked</strong></td>
-			</tr>
-			<tr>
-					<td>Network access</td>
-					<td><strong>Blocked by default</strong></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Restriction</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>In-sandbox files</td>
+          <td><strong>Direct read/write</strong> by default, no per-file approval needed</td>
+      </tr>
+      <tr>
+          <td>Out-of-sandbox files</td>
+          <td><strong>Blocked</strong></td>
+      </tr>
+      <tr>
+          <td>Network access</td>
+          <td><strong>Blocked by default</strong></td>
+      </tr>
+  </tbody>
 </table></div>
 <p>These hard limits are enforced by OS-level mechanisms (Seatbelt/Sandbox on Mac, equivalent on Windows), not by model compliance.</p>
 <p><strong>Three permission tiers:</strong></p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Tier</th>
-					<th>Description</th>
-					<th>Recommendation</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Manual approval</td>
-					<td>Every privilege escalation requires manual confirmation</td>
-					<td>Safest but tedious</td>
-			</tr>
-			<tr>
-					<td><strong>Auto-review</strong></td>
-					<td>Small model auto-reviews low-risk operations; high-risk prompts manual approval</td>
-					<td>✅ <strong>Recommended</strong></td>
-			</tr>
-			<tr>
-					<td>Full access</td>
-					<td>Bypass all sandbox restrictions</td>
-					<td>⚠️ Use with caution</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Tier</th>
+          <th>Description</th>
+          <th>Recommendation</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Manual approval</td>
+          <td>Every privilege escalation requires manual confirmation</td>
+          <td>Safest but tedious</td>
+      </tr>
+      <tr>
+          <td><strong>Auto-review</strong></td>
+          <td>Small model auto-reviews low-risk operations; high-risk prompts manual approval</td>
+          <td>✅ <strong>Recommended</strong></td>
+      </tr>
+      <tr>
+          <td>Full access</td>
+          <td>Bypass all sandbox restrictions</td>
+          <td>⚠️ Use with caution</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>When Codex needs to access out-of-sandbox files or the network, it will request an <strong>Escalation</strong>.</p>
@@ -891,22 +891,22 @@
 </h2><h3 id="plugin-marketplace">Plugin Marketplace
 </h3><p>Left sidebar → Plugins, divided into two categories:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Type</th>
-					<th>Description</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>Plugins</strong></td>
-					<td>Third-party service capability injection (GitHub, Gmail, Netlify, etc.)</td>
-			</tr>
-			<tr>
-					<td><strong>Skills</strong></td>
-					<td>Professional capability guides with directory structure</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Type</th>
+          <th>Description</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Plugins</strong></td>
+          <td>Third-party service capability injection (GitHub, Gmail, Netlify, etc.)</td>
+      </tr>
+      <tr>
+          <td><strong>Skills</strong></td>
+          <td>Professional capability guides with directory structure</td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="example-github--gmail-workflow">Example: GitHub + Gmail Workflow
 </h3><ol>
@@ -1035,70 +1035,70 @@
 <hr>
 <h2 id="12-summary-codex-app-capability-map">12. Summary: Codex APP Capability Map
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Capability</th>
-					<th>Description</th>
-					<th>Highlight</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Sandbox Permissions</td>
-					<td>OS-level security isolation + auto-review</td>
-					<td>Balance of safety and convenience</td>
-			</tr>
-			<tr>
-					<td>Multi-project Parallelism</td>
-					<td>Multiple projects &amp; conversations simultaneously</td>
-					<td>Physical isolation, zero interference</td>
-			</tr>
-			<tr>
-					<td>Image Generation</td>
-					<td>Built-in GPT Image</td>
-					<td>Style consistency, embedded in projects</td>
-			</tr>
-			<tr>
-					<td>Plan Mode</td>
-					<td>Align first, then execute</td>
-					<td>Prevents rework</td>
-			</tr>
-			<tr>
-					<td>Git Worktree</td>
-					<td>Branch-level parallel development</td>
-					<td>Different folders, true isolation</td>
-			</tr>
-			<tr>
-					<td>Cloud Execution</td>
-					<td>GitHub-linked cloud execution</td>
-					<td>Approve via phone, work anytime</td>
-			</tr>
-			<tr>
-					<td>Memory System</td>
-					<td>AGENTS.md project-level + global</td>
-					<td>No more repeating context</td>
-			</tr>
-			<tr>
-					<td>Scheduled Automation</td>
-					<td>Plugins + cron tasks + MEMORY</td>
-					<td>Accumulates experience, gets more stable</td>
-			</tr>
-			<tr>
-					<td>Skills</td>
-					<td>Reusable professional capability packs</td>
-					<td>Official / third-party / custom</td>
-			</tr>
-			<tr>
-					<td>MCP</td>
-					<td>Standardized external tool integration</td>
-					<td>Supabase, Netlify, etc.</td>
-			</tr>
-			<tr>
-					<td>Computer Use</td>
-					<td>Automatic computer operation</td>
-					<td>Mac-only, background execution</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Capability</th>
+          <th>Description</th>
+          <th>Highlight</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Sandbox Permissions</td>
+          <td>OS-level security isolation + auto-review</td>
+          <td>Balance of safety and convenience</td>
+      </tr>
+      <tr>
+          <td>Multi-project Parallelism</td>
+          <td>Multiple projects &amp; conversations simultaneously</td>
+          <td>Physical isolation, zero interference</td>
+      </tr>
+      <tr>
+          <td>Image Generation</td>
+          <td>Built-in GPT Image</td>
+          <td>Style consistency, embedded in projects</td>
+      </tr>
+      <tr>
+          <td>Plan Mode</td>
+          <td>Align first, then execute</td>
+          <td>Prevents rework</td>
+      </tr>
+      <tr>
+          <td>Git Worktree</td>
+          <td>Branch-level parallel development</td>
+          <td>Different folders, true isolation</td>
+      </tr>
+      <tr>
+          <td>Cloud Execution</td>
+          <td>GitHub-linked cloud execution</td>
+          <td>Approve via phone, work anytime</td>
+      </tr>
+      <tr>
+          <td>Memory System</td>
+          <td>AGENTS.md project-level + global</td>
+          <td>No more repeating context</td>
+      </tr>
+      <tr>
+          <td>Scheduled Automation</td>
+          <td>Plugins + cron tasks + MEMORY</td>
+          <td>Accumulates experience, gets more stable</td>
+      </tr>
+      <tr>
+          <td>Skills</td>
+          <td>Reusable professional capability packs</td>
+          <td>Official / third-party / custom</td>
+      </tr>
+      <tr>
+          <td>MCP</td>
+          <td>Standardized external tool integration</td>
+          <td>Supabase, Netlify, etc.</td>
+      </tr>
+      <tr>
+          <td>Computer Use</td>
+          <td>Automatic computer operation</td>
+          <td>Mac-only, background execution</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <blockquote>

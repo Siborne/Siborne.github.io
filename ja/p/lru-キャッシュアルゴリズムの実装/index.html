@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/ja/p/lru-%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0%E3%81%AE%E5%AE%9F%E8%A3%85/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="LRU キャッシュアルゴリズムの実装">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="LRU キャッシュアルゴリズムの実装">
 <meta property='og:description' content="オペレーティングシステム、面接・筆記試験で頻出、Java による LRU キャッシュアルゴリズムの実装">
 <meta property='og:url' content='https://Siborne.top/ja/p/lru-%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E3%82%A2%E3%83%AB%E3%82%B4%E3%83%AA%E3%82%BA%E3%83%A0%E3%81%AE%E5%AE%9F%E8%A3%85/'>
 <meta property='og:site_name' content='Siborne'>
@@ -599,22 +599,22 @@
 <h3 id="二データ構造の選択">二、データ構造の選択
 </h3><p>O(1) の操作を実現するには、2 つの構造を組み合わせる必要があります：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>データ構造</th>
-					<th>役割</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>HashMap</strong></td>
-					<td><code>key</code> で対応するノードを素早く検索（O(1)）</td>
-			</tr>
-			<tr>
-					<td><strong>双方向連結リスト（Doubly Linked List）</strong></td>
-					<td>アクセス順序を維持 —— リスト末尾が最近使用、先頭が最も長く未使用</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>データ構造</th>
+          <th>役割</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>HashMap</strong></td>
+          <td><code>key</code> で対応するノードを素早く検索（O(1)）</td>
+      </tr>
+      <tr>
+          <td><strong>双方向連結リスト（Doubly Linked List）</strong></td>
+          <td>アクセス順序を維持 —— リスト末尾が最近使用、先頭が最も長く未使用</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>双方向連結リストは O(1) で中間ノードを削除できます（<code>last</code> ポインタがあるため）。</p>
@@ -643,26 +643,26 @@
 <h4 id="2-内部クラス-doublelist双方向連結リストのカプセル化">2. 内部クラス <code>DoubleList</code>（双方向連結リストのカプセル化）
 </h4><p>3 つのコア操作を提供：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>メソッド</th>
-					<th>機能</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>addNode(node)</code></td>
-					<td>新しいノードを<strong>末尾</strong>に追加（最新の使用を表す）</td>
-			</tr>
-			<tr>
-					<td><code>moveNodeToTail(node)</code></td>
-					<td>既存ノードを末尾に移動（アクセス/更新時に呼び出し）</td>
-			</tr>
-			<tr>
-					<td><code>removeHead()</code></td>
-					<td><strong>先頭ノード</strong>（最も長く未使用）を削除し、そのノードを返す</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>メソッド</th>
+          <th>機能</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>addNode(node)</code></td>
+          <td>新しいノードを<strong>末尾</strong>に追加（最新の使用を表す）</td>
+      </tr>
+      <tr>
+          <td><code>moveNodeToTail(node)</code></td>
+          <td>既存ノードを末尾に移動（アクセス/更新時に呼び出し）</td>
+      </tr>
+      <tr>
+          <td><code>removeHead()</code></td>
+          <td><strong>先頭ノード</strong>（最も長く未使用）を削除し、そのノードを返す</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>境界ケースに注意：</p>
@@ -1046,7 +1046,7 @@ A: 可能！<code>removeEldestEntry</code> をオーバーライドすればよ�
 
 
         <span>
-            最終更新  13, 2026 20:46 &#43;0800
+            最終更新 7月 13, 2026 20:46 &#43;0800
         </span>
     </section></footer>
 

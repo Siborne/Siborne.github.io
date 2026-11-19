@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/ja/p/mvc%E3%81%8B%E3%82%89ddd%E3%81%B8%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E5%90%8D%E3%81%8C%E5%A4%89%E3%82%8F%E3%82%8B%E3%81%A0%E3%81%91%E3%81%A7%E3%81%AA%E3%81%8F%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%8C%E7%94%9F%E3%81%8D%E3%82%8B/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="MVCからDDDへ：パッケージ名が変わるだけでなく、「オブジェクト」が生きる">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="MVCからDDDへ：パッケージ名が変わるだけでなく、「オブジェクト」が生きる">
 <meta property='og:description' content="DDD（ドメイン駆動設計）を学ぶ際、多くの人は複雑な概念に挫折します。しかし本質に立ち返れば、DDDをMVCの「進化した強化版」と理解できます。MVCの上に、より明確な責任分担と論理の疎通化を実現し、業務複雑化後の「ボトルネック」を解決します。">
 <meta property='og:url' content='https://Siborne.top/ja/p/mvc%E3%81%8B%E3%82%89ddd%E3%81%B8%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E5%90%8D%E3%81%8C%E5%A4%89%E3%82%8F%E3%82%8B%E3%81%A0%E3%81%91%E3%81%A7%E3%81%AA%E3%81%8F%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88%E3%81%8C%E7%94%9F%E3%81%8D%E3%82%8B/'>
 <meta property='og:site_name' content='Siborne'>
@@ -625,40 +625,40 @@
 <p><strong>Controller $\rightarrow$ Application Service $\rightarrow$ Domain Model $\rightarrow$ Repository (Impl $\rightarrow$ Mapper)</strong></p>
 <p>理解しやすくするために、この比較表を見てみましょう：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th><strong>レイヤー</strong></th>
-					<th><strong>DDD命名</strong></th>
-					<th><strong>MVC対応</strong></th>
-					<th><strong>強化された責任</strong></th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>インターフェース</strong></td>
-					<td>Interfaces</td>
-					<td>Controller</td>
-					<td>プロトコル変換（REST/JSON）のみ担当し、ビジネスロジックはなし。</td>
-			</tr>
-			<tr>
-					<td><strong>アプリケーション</strong></td>
-					<td>Application</td>
-					<td>Service（軽量）</td>
-					<td><strong>指揮官：</strong> <code>if-else</code>ロジックはなく、ドメインオブジェクトの動作を調整するのみ。</td>
-			</tr>
-			<tr>
-					<td><strong>ドメイン</strong></td>
-					<td><strong>Domain</strong></td>
-					<td><strong>Entity（重厚）</strong></td>
-					<td><strong>コア：</strong> ビジネスルールを含み、データとロジックが共存。</td>
-			</tr>
-			<tr>
-					<td><strong>インフラストラクチャ</strong></td>
-					<td>Infrastructure</td>
-					<td>DAO / Mapper</td>
-					<td><strong>プラグイン型：</strong> データベース詳細を隠蔽。Repositoryはインターフェース、Mapperは実装。</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th><strong>レイヤー</strong></th>
+          <th><strong>DDD命名</strong></th>
+          <th><strong>MVC対応</strong></th>
+          <th><strong>強化された責任</strong></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>インターフェース</strong></td>
+          <td>Interfaces</td>
+          <td>Controller</td>
+          <td>プロトコル変換（REST/JSON）のみ担当し、ビジネスロジックはなし。</td>
+      </tr>
+      <tr>
+          <td><strong>アプリケーション</strong></td>
+          <td>Application</td>
+          <td>Service（軽量）</td>
+          <td><strong>指揮官：</strong> <code>if-else</code>ロジックはなく、ドメインオブジェクトの動作を調整するのみ。</td>
+      </tr>
+      <tr>
+          <td><strong>ドメイン</strong></td>
+          <td><strong>Domain</strong></td>
+          <td><strong>Entity（重厚）</strong></td>
+          <td><strong>コア：</strong> ビジネスルールを含み、データとロジックが共存。</td>
+      </tr>
+      <tr>
+          <td><strong>インフラストラクチャ</strong></td>
+          <td>Infrastructure</td>
+          <td>DAO / Mapper</td>
+          <td><strong>プラグイン型：</strong> データベース詳細を隠蔽。Repositoryはインターフェース、Mapperは実装。</td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="3-なぜdddのパッケージが増えるのか疎通化の真実">3. なぜDDDのパッケージが増えるのか？（疎通化の真実）
 </h3><p>DDDが<code>ApplicationService</code>、<code>Domain Model</code>、<code>Repository</code>などを導入していることに気づくでしょう。これは一見煩雑に見えますが、実は<strong>2レベルのコア疎通化</strong>を実現しています：</p>
@@ -748,38 +748,38 @@ Controllerで<code>OrderItemMapper</code>を直接呼び出して特定の商品
 </blockquote>
 <h4 id="4-まとめ比較">4. まとめ比較
 </h4><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th><strong>モデルタイプ</strong></th>
-					<th><strong>ユニークIDあり</strong></th>
-					<th><strong>属性が同じ場合</strong></th>
-					<th><strong>変更方法</strong></th>
-					<th><strong>例</strong></th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>エンティティ</strong></td>
-					<td>はい</td>
-					<td>依然として2つの独立したオブジェクト</td>
-					<td>メソッドで属性を変更</td>
-					<td>User, Product</td>
-			</tr>
-			<tr>
-					<td><strong>値オブジェクト</strong></td>
-					<td>いいえ</td>
-					<td>同じオブジェクトと見なされる</td>
-					<td>完全な置き換え（イミュータブル）</td>
-					<td>Money, Address</td>
-			</tr>
-			<tr>
-					<td><strong>アグリゲートルート</strong></td>
-					<td>はい</td>
-					<td>（エンティティと同じ）</td>
-					<td>内部メンバーすべてを調整</td>
-					<td>Order, Forum Topic</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th><strong>モデルタイプ</strong></th>
+          <th><strong>ユニークIDあり</strong></th>
+          <th><strong>属性が同じ場合</strong></th>
+          <th><strong>変更方法</strong></th>
+          <th><strong>例</strong></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>エンティティ</strong></td>
+          <td>はい</td>
+          <td>依然として2つの独立したオブジェクト</td>
+          <td>メソッドで属性を変更</td>
+          <td>User, Product</td>
+      </tr>
+      <tr>
+          <td><strong>値オブジェクト</strong></td>
+          <td>いいえ</td>
+          <td>同じオブジェクトと見なされる</td>
+          <td>完全な置き換え（イミュータブル）</td>
+          <td>Money, Address</td>
+      </tr>
+      <tr>
+          <td><strong>アグリゲートルート</strong></td>
+          <td>はい</td>
+          <td>（エンティティと同じ）</td>
+          <td>内部メンバーすべてを調整</td>
+          <td>Order, Forum Topic</td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="5-モデル変換各レイヤー独自の顔">5. モデル変換：各レイヤー独自の「顔」
 </h3><p><img src="https://img.siborne.top/2026/05/402fb87ecbd0b469968565310cfceb8e.png"
@@ -1104,7 +1104,7 @@ Controllerで<code>OrderItemMapper</code>を直接呼び出して特定の商品
 
 
         <span>
-            最終更新  13, 2026 20:46 &#43;0800
+            最終更新 7月 13, 2026 20:46 &#43;0800
         </span>
     </section></footer>
 

@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/en/p/codex-deepseek-v4-proxy/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="Connect DeepSeek V4 to Codex: Solving API Format Incompatibility with a Proxy Script">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="Connect DeepSeek V4 to Codex: Solving API Format Incompatibility with a Proxy Script">
 <meta property='og:description' content="Codex can't directly connect to DeepSeek API. This article builds a protocol conversion layer using CC Switch + a local proxy script to seamlessly integrate DeepSeek V4 models.">
 <meta property='og:url' content='https://Siborne.top/en/p/codex-deepseek-v4-proxy/'>
 <meta property='og:site_name' content='Siborne'>
@@ -608,26 +608,26 @@
 </div>
 </div><p>Three components, each with a clear role:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Component</th>
-					<th>Responsibility</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>CC Switch</strong></td>
-					<td>Open-source model switcher; injects custom model configs into Codex</td>
-			</tr>
-			<tr>
-					<td><strong>Proxy Script</strong></td>
-					<td>Local proxy service; bidirectional request/response format conversion</td>
-			</tr>
-			<tr>
-					<td><strong>DeepSeek API</strong></td>
-					<td>The actual model service handling user requests</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Component</th>
+          <th>Responsibility</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>CC Switch</strong></td>
+          <td>Open-source model switcher; injects custom model configs into Codex</td>
+      </tr>
+      <tr>
+          <td><strong>Proxy Script</strong></td>
+          <td>Local proxy service; bidirectional request/response format conversion</td>
+      </tr>
+      <tr>
+          <td><strong>DeepSeek API</strong></td>
+          <td>The actual model service handling user requests</td>
+      </tr>
+  </tbody>
 </table></div>
 <h2 id="step-by-step-guide">Step-by-Step Guide
 </h2><h3 id="step-1-prepare-the-tools">Step 1: Prepare the Tools
@@ -668,35 +668,35 @@
 <p>Turns out you really can&rsquo;t. The video author mentioned trying many times — changing <code>/chat</code>, <code>/v1</code>, various path segments — Codex errors out every time. The request format is hardcoded in Codex&rsquo;s internal logic, and tampering with it breaks the entire communication flow. Rather than fighting Codex&rsquo;s internals, it&rsquo;s far cleaner to add an adaptation layer on the outside.</p>
 <h2 id="summary">Summary
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Approach</th>
-					<th>Direct endpoint change</th>
-					<th>Proxy script</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Does it work?</td>
-					<td>❌ Errors out</td>
-					<td>✅ Works</td>
-			</tr>
-			<tr>
-					<td>Implementation cost</td>
-					<td>Low (one config line)</td>
-					<td>Medium (run one extra script)</td>
-			</tr>
-			<tr>
-					<td>Maintainability</td>
-					<td>Poor (breaks on Codex updates)</td>
-					<td>Good (decoupled, no dependency on Codex internals)</td>
-			</tr>
-			<tr>
-					<td>Extensibility</td>
-					<td>None</td>
-					<td>High (easily add more models)</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Approach</th>
+          <th>Direct endpoint change</th>
+          <th>Proxy script</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Does it work?</td>
+          <td>❌ Errors out</td>
+          <td>✅ Works</td>
+      </tr>
+      <tr>
+          <td>Implementation cost</td>
+          <td>Low (one config line)</td>
+          <td>Medium (run one extra script)</td>
+      </tr>
+      <tr>
+          <td>Maintainability</td>
+          <td>Poor (breaks on Codex updates)</td>
+          <td>Good (decoupled, no dependency on Codex internals)</td>
+      </tr>
+      <tr>
+          <td>Extensibility</td>
+          <td>None</td>
+          <td>High (easily add more models)</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>The insight here is quite generalizable — <strong>this isn&rsquo;t just about using DeepSeek with Codex. Any scenario with similar API format incompatibility can be solved with a local proxy layer.</strong> CC Switch handles config injection, and the proxy script handles protocol conversion. Together, they open the door to connecting all kinds of third-party models to Codex.</p>
 <p>The proxy script is open source at <a class="link" href="https://github.com/Siborne/any2codex"  target="_blank" rel="noopener"

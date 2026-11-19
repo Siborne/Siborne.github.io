@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/en/p/csapp-bomb-lab/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="CMU 15-213 (CS:APP) Bomb Lab Walkthrough: From Assembly Novice to Bomb Defuser">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="CMU 15-213 (CS:APP) Bomb Lab Walkthrough: From Assembly Novice to Bomb Defuser">
 <meta property='og:description' content="A complete walkthrough of all six phases of the CMU CS:APP Bomb Lab, with line-by-line x86-64 assembly analysis covering calling conventions, loops and arrays, jump tables, recursive binary search, bitwise character mapping, and linked list reordering with descending-order verification.">
 <meta property='og:url' content='https://Siborne.top/en/p/csapp-bomb-lab/'>
 <meta property='og:site_name' content='Siborne'>
@@ -611,25 +611,25 @@
 </div><h3 id="input-stream-ownership-the-1-rookie-trap">Input stream ownership: the #1 rookie trap
 </h3><p>This is the most important concept throughout the entire lab — always know who you&rsquo;re talking to:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Terminal shows</th>
-					<th>You&rsquo;re talking to</th>
-					<th>What you can type</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>(gdb)</code> prompt</td>
-					<td>GDB debugger</td>
-					<td>Debug commands: <code>c</code>, <code>r</code>, <code>disassemble</code>, <code>x/s</code>, etc.</td>
-			</tr>
-			<tr>
-					<td>Blinking cursor only</td>
-					<td>The bomb program</td>
-					<td>Defusal passwords! <strong>Never</strong> type GDB commands here</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Terminal shows</th>
+          <th>You&rsquo;re talking to</th>
+          <th>What you can type</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>(gdb)</code> prompt</td>
+          <td>GDB debugger</td>
+          <td>Debug commands: <code>c</code>, <code>r</code>, <code>disassemble</code>, <code>x/s</code>, etc.</td>
+      </tr>
+      <tr>
+          <td>Blinking cursor only</td>
+          <td>The bomb program</td>
+          <td>Defusal passwords! <strong>Never</strong> type GDB commands here</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>If the program hangs or is waiting for input, press <strong>Ctrl + C</strong> to forcibly interrupt it and get the <code>(gdb)</code> prompt back.</p>
@@ -774,58 +774,58 @@
 </div><p><strong>Array offset calculation</strong>:</p>
 <p>In assembly you don&rsquo;t see <code>num[i]</code>, only <code>offset(%rsp)</code>. With <code>%rsp</code> as the base address and <code>int</code> = 4 bytes:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Element</th>
-					<th>Index</th>
-					<th>Offset</th>
-					<th>Assembly notation</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>num[0]</td>
-					<td>0</td>
-					<td>0×4=0</td>
-					<td><code>(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[1]</td>
-					<td>1</td>
-					<td>1×4=4</td>
-					<td><code>0x4(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[2]</td>
-					<td>2</td>
-					<td>2×4=8</td>
-					<td><code>0x8(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[3]</td>
-					<td>3</td>
-					<td>3×4=12</td>
-					<td><code>0xc(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[4]</td>
-					<td>4</td>
-					<td>4×4=16</td>
-					<td><code>0x10(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[5]</td>
-					<td>5</td>
-					<td>5×4=20</td>
-					<td><code>0x14(%rsp)</code></td>
-			</tr>
-			<tr>
-					<td>num[6]</td>
-					<td>6</td>
-					<td>6×4=24</td>
-					<td><code>0x18(%rsp)</code> (sentinel, no data stored)</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Element</th>
+          <th>Index</th>
+          <th>Offset</th>
+          <th>Assembly notation</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>num[0]</td>
+          <td>0</td>
+          <td>0×4=0</td>
+          <td><code>(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[1]</td>
+          <td>1</td>
+          <td>1×4=4</td>
+          <td><code>0x4(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[2]</td>
+          <td>2</td>
+          <td>2×4=8</td>
+          <td><code>0x8(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[3]</td>
+          <td>3</td>
+          <td>3×4=12</td>
+          <td><code>0xc(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[4]</td>
+          <td>4</td>
+          <td>4×4=16</td>
+          <td><code>0x10(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[5]</td>
+          <td>5</td>
+          <td>5×4=20</td>
+          <td><code>0x14(%rsp)</code></td>
+      </tr>
+      <tr>
+          <td>num[6]</td>
+          <td>6</td>
+          <td>6×4=24</td>
+          <td><code>0x18(%rsp)</code> (sentinel, no data stored)</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>Core formula: <strong>address = base_address + (index × element_size)</strong></p>
@@ -934,28 +934,28 @@
 </div>
 </div><p><strong>Key concept: <code>ja</code> vs <code>jg</code></strong></p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Instruction</th>
-					<th>Full name</th>
-					<th>Comparison mode</th>
-					<th>Use case</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>ja</code></td>
-					<td>Jump if Above</td>
-					<td>Unsigned</td>
-					<td>All bits treated as positive; negative numbers become huge</td>
-			</tr>
-			<tr>
-					<td><code>jg</code></td>
-					<td>Jump if Greater</td>
-					<td>Signed</td>
-					<td>MSB is sign bit; supports negative comparisons</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Instruction</th>
+          <th>Full name</th>
+          <th>Comparison mode</th>
+          <th>Use case</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>ja</code></td>
+          <td>Jump if Above</td>
+          <td>Unsigned</td>
+          <td>All bits treated as positive; negative numbers become huge</td>
+      </tr>
+      <tr>
+          <td><code>jg</code></td>
+          <td>Jump if Greater</td>
+          <td>Signed</td>
+          <td>MSB is sign bit; supports negative comparisons</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>Using <code>ja</code> means if you input a negative number like -1, its two&rsquo;s complement <code>0xFFFFFFFF</code> is 4294967295 in unsigned — far greater than 7 — triggering an instant explosion.</p>
 <p><strong>Jump table addressing formula</strong>: <code>target_address = table_base(0x402470) + (index × 8)</code></p>
@@ -976,55 +976,55 @@
 </div>
 </div><p><strong>All 8 valid solutions</strong>:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>num1</th>
-					<th>num2 (decimal)</th>
-					<th>Password</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>0</td>
-					<td>207</td>
-					<td><code>0 207</code></td>
-			</tr>
-			<tr>
-					<td>1</td>
-					<td>311</td>
-					<td><code>1 311</code></td>
-			</tr>
-			<tr>
-					<td>2</td>
-					<td>707</td>
-					<td><code>2 707</code></td>
-			</tr>
-			<tr>
-					<td>3</td>
-					<td>256</td>
-					<td><code>3 256</code></td>
-			</tr>
-			<tr>
-					<td>4</td>
-					<td>389</td>
-					<td><code>4 389</code></td>
-			</tr>
-			<tr>
-					<td>5</td>
-					<td>206</td>
-					<td><code>5 206</code></td>
-			</tr>
-			<tr>
-					<td>6</td>
-					<td>682</td>
-					<td><code>6 682</code></td>
-			</tr>
-			<tr>
-					<td>7</td>
-					<td>327</td>
-					<td><code>7 327</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>num1</th>
+          <th>num2 (decimal)</th>
+          <th>Password</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>0</td>
+          <td>207</td>
+          <td><code>0 207</code></td>
+      </tr>
+      <tr>
+          <td>1</td>
+          <td>311</td>
+          <td><code>1 311</code></td>
+      </tr>
+      <tr>
+          <td>2</td>
+          <td>707</td>
+          <td><code>2 707</code></td>
+      </tr>
+      <tr>
+          <td>3</td>
+          <td>256</td>
+          <td><code>3 256</code></td>
+      </tr>
+      <tr>
+          <td>4</td>
+          <td>389</td>
+          <td><code>4 389</code></td>
+      </tr>
+      <tr>
+          <td>5</td>
+          <td>206</td>
+          <td><code>5 206</code></td>
+      </tr>
+      <tr>
+          <td>6</td>
+          <td>682</td>
+          <td><code>6 682</code></td>
+      </tr>
+      <tr>
+          <td>7</td>
+          <td>327</td>
+          <td><code>7 327</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>Answer</strong> (pick any): <code>0 207</code></p>
 <hr>
@@ -1149,25 +1149,25 @@
 </div><p><strong>Key optimization: <code>shr $0x1f, %ecx</code> for sign-bit extraction</strong></p>
 <p>The assembly uses <code>sar</code> (arithmetic shift right) for division, but <code>sar</code> rounds <strong>down</strong> for negative numbers, while C integer division requires rounding <strong>toward zero</strong>:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Expression</th>
-					<th>C requires</th>
-					<th><code>sar</code> alone gives</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>15 / 2</code></td>
-					<td>7</td>
-					<td>7 ✓</td>
-			</tr>
-			<tr>
-					<td><code>-15 / 2</code></td>
-					<td>-7</td>
-					<td>-8 ✗</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Expression</th>
+          <th>C requires</th>
+          <th><code>sar</code> alone gives</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>15 / 2</code></td>
+          <td>7</td>
+          <td>7 ✓</td>
+      </tr>
+      <tr>
+          <td><code>-15 / 2</code></td>
+          <td>-7</td>
+          <td>-8 ✗</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>The compiler&rsquo;s trick: first <code>shr $0x1f</code> to extract the sign bit (0 for positive, 1 for negative), then <code>add</code> it to the dividend, then <code>sar</code>. This corrects the negative division bias.</p>
 <p><strong>Deriving num1</strong>:</p>
@@ -1284,48 +1284,48 @@
 </div>
 </div><p><strong>Dictionary index mapping (first 16 chars)</strong>:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Index</th>
-					<th>0</th>
-					<th>1</th>
-					<th>2</th>
-					<th>3</th>
-					<th>4</th>
-					<th>5</th>
-					<th>6</th>
-					<th>7</th>
-					<th>8</th>
-					<th>9</th>
-					<th>10</th>
-					<th>11</th>
-					<th>12</th>
-					<th>13</th>
-					<th>14</th>
-					<th>15</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Char</td>
-					<td>m</td>
-					<td>a</td>
-					<td>d</td>
-					<td>u</td>
-					<td>i</td>
-					<td>e</td>
-					<td>r</td>
-					<td>s</td>
-					<td>n</td>
-					<td>f</td>
-					<td>o</td>
-					<td>t</td>
-					<td>v</td>
-					<td>b</td>
-					<td>y</td>
-					<td>l</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Index</th>
+          <th>0</th>
+          <th>1</th>
+          <th>2</th>
+          <th>3</th>
+          <th>4</th>
+          <th>5</th>
+          <th>6</th>
+          <th>7</th>
+          <th>8</th>
+          <th>9</th>
+          <th>10</th>
+          <th>11</th>
+          <th>12</th>
+          <th>13</th>
+          <th>14</th>
+          <th>15</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Char</td>
+          <td>m</td>
+          <td>a</td>
+          <td>d</td>
+          <td>u</td>
+          <td>i</td>
+          <td>e</td>
+          <td>r</td>
+          <td>s</td>
+          <td>n</td>
+          <td>f</td>
+          <td>o</td>
+          <td>t</td>
+          <td>v</td>
+          <td>b</td>
+          <td>y</td>
+          <td>l</td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>Reverse lookup</strong> — each target letter&rsquo;s required index:</p>
 <ul>
@@ -1333,38 +1333,38 @@
 </ul>
 <p>So we need 6 characters whose ASCII low 4 bits are <code>9, f, e, 5, 6, 7</code> (hex). Checking lowercase letter ASCII codes:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Low 4 bits</th>
-					<th>Candidate letters</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>9 (0x9)</td>
-					<td><code>i</code> (0x69) or <code>y</code> (0x79)</td>
-			</tr>
-			<tr>
-					<td>15 (0xf)</td>
-					<td><code>o</code> (0x6f)</td>
-			</tr>
-			<tr>
-					<td>14 (0xe)</td>
-					<td><code>n</code> (0x6e)</td>
-			</tr>
-			<tr>
-					<td>5 (0x5)</td>
-					<td><code>e</code> (0x65) or <code>u</code> (0x75)</td>
-			</tr>
-			<tr>
-					<td>6 (0x6)</td>
-					<td><code>f</code> (0x66) or <code>v</code> (0x76)</td>
-			</tr>
-			<tr>
-					<td>7 (0x7)</td>
-					<td><code>g</code> (0x67) or <code>w</code> (0x77)</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Low 4 bits</th>
+          <th>Candidate letters</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>9 (0x9)</td>
+          <td><code>i</code> (0x69) or <code>y</code> (0x79)</td>
+      </tr>
+      <tr>
+          <td>15 (0xf)</td>
+          <td><code>o</code> (0x6f)</td>
+      </tr>
+      <tr>
+          <td>14 (0xe)</td>
+          <td><code>n</code> (0x6e)</td>
+      </tr>
+      <tr>
+          <td>5 (0x5)</td>
+          <td><code>e</code> (0x65) or <code>u</code> (0x75)</td>
+      </tr>
+      <tr>
+          <td>6 (0x6)</td>
+          <td><code>f</code> (0x66) or <code>v</code> (0x76)</td>
+      </tr>
+      <tr>
+          <td>7 (0x7)</td>
+          <td><code>g</code> (0x67) or <code>w</code> (0x77)</td>
+      </tr>
+  </tbody>
 </table></div>
 <p>Pick a memorable combination: <strong><code>ionefg</code></strong>.</p>
 <p><strong>Verification</strong>:</p>
@@ -1482,176 +1482,176 @@
 <p>Step 1: Sort nodes by descending value → <strong>node3(924) → node4(691) → node5(477) → node6(443) → node1(332) → node2(168)</strong>, i.e. node order <strong>3→4→5→6→1→2</strong>.</p>
 <p>Step 2: Use <code>7-x</code> to reverse. The program transforms each input to <code>7 - input</code>, so actual input = <code>7 - desired_node_number</code>:</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Desired node</th>
-					<th>Calculation</th>
-					<th>Input</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>node3</td>
-					<td>7-3</td>
-					<td><strong>4</strong></td>
-			</tr>
-			<tr>
-					<td>node4</td>
-					<td>7-4</td>
-					<td><strong>3</strong></td>
-			</tr>
-			<tr>
-					<td>node5</td>
-					<td>7-5</td>
-					<td><strong>2</strong></td>
-			</tr>
-			<tr>
-					<td>node6</td>
-					<td>7-6</td>
-					<td><strong>1</strong></td>
-			</tr>
-			<tr>
-					<td>node1</td>
-					<td>7-1</td>
-					<td><strong>6</strong></td>
-			</tr>
-			<tr>
-					<td>node2</td>
-					<td>7-2</td>
-					<td><strong>5</strong></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Desired node</th>
+          <th>Calculation</th>
+          <th>Input</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>node3</td>
+          <td>7-3</td>
+          <td><strong>4</strong></td>
+      </tr>
+      <tr>
+          <td>node4</td>
+          <td>7-4</td>
+          <td><strong>3</strong></td>
+      </tr>
+      <tr>
+          <td>node5</td>
+          <td>7-5</td>
+          <td><strong>2</strong></td>
+      </tr>
+      <tr>
+          <td>node6</td>
+          <td>7-6</td>
+          <td><strong>1</strong></td>
+      </tr>
+      <tr>
+          <td>node1</td>
+          <td>7-1</td>
+          <td><strong>6</strong></td>
+      </tr>
+      <tr>
+          <td>node2</td>
+          <td>7-2</td>
+          <td><strong>5</strong></td>
+      </tr>
+  </tbody>
 </table></div>
 <p><strong>Verification</strong>: Input <code>4 3 2 1 6 5</code> → after transform <code>3 4 5 6 1 2</code> → values: 924, 691, 477, 443, 332, 168 ✓ descending!</p>
 <p><strong>Answer</strong>: <code>4 3 2 1 6 5</code></p>
 <hr>
 <h2 id="complete-password-summary">Complete Password Summary
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Phase</th>
-					<th>Core Concept</th>
-					<th>Password</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>Phase 1</td>
-					<td>Calling conventions + string comparison</td>
-					<td><code>Border relations with Canada have never been better.</code></td>
-			</tr>
-			<tr>
-					<td>Phase 2</td>
-					<td>Loops + 1D array (geometric sequence)</td>
-					<td><code>1 2 4 8 16 32</code></td>
-			</tr>
-			<tr>
-					<td>Phase 3</td>
-					<td>Jump table (switch-case)</td>
-					<td><code>0 207</code></td>
-			</tr>
-			<tr>
-					<td>Phase 4</td>
-					<td>Recursion (binary search)</td>
-					<td><code>7 0</code></td>
-			</tr>
-			<tr>
-					<td>Phase 5</td>
-					<td>Bitwise ops + ASCII char mapping</td>
-					<td><code>ionefg</code></td>
-			</tr>
-			<tr>
-					<td>Phase 6</td>
-					<td>Linked list reorder + descending check</td>
-					<td><code>4 3 2 1 6 5</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Phase</th>
+          <th>Core Concept</th>
+          <th>Password</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Phase 1</td>
+          <td>Calling conventions + string comparison</td>
+          <td><code>Border relations with Canada have never been better.</code></td>
+      </tr>
+      <tr>
+          <td>Phase 2</td>
+          <td>Loops + 1D array (geometric sequence)</td>
+          <td><code>1 2 4 8 16 32</code></td>
+      </tr>
+      <tr>
+          <td>Phase 3</td>
+          <td>Jump table (switch-case)</td>
+          <td><code>0 207</code></td>
+      </tr>
+      <tr>
+          <td>Phase 4</td>
+          <td>Recursion (binary search)</td>
+          <td><code>7 0</code></td>
+      </tr>
+      <tr>
+          <td>Phase 5</td>
+          <td>Bitwise ops + ASCII char mapping</td>
+          <td><code>ionefg</code></td>
+      </tr>
+      <tr>
+          <td>Phase 6</td>
+          <td>Linked list reorder + descending check</td>
+          <td><code>4 3 2 1 6 5</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <h2 id="appendix-quick-reference">Appendix: Quick Reference
 </h2><h3 id="x86-64-calling-convention-registers">x86-64 Calling Convention Registers
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Argument</th>
-					<th>64-bit register</th>
-					<th>32-bit register</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>1st</td>
-					<td><code>%rdi</code></td>
-					<td><code>%edi</code></td>
-			</tr>
-			<tr>
-					<td>2nd</td>
-					<td><code>%rsi</code></td>
-					<td><code>%esi</code></td>
-			</tr>
-			<tr>
-					<td>3rd</td>
-					<td><code>%rdx</code></td>
-					<td><code>%edx</code></td>
-			</tr>
-			<tr>
-					<td>4th</td>
-					<td><code>%rcx</code></td>
-					<td><code>%ecx</code></td>
-			</tr>
-			<tr>
-					<td>Return</td>
-					<td><code>%rax</code></td>
-					<td><code>%eax</code></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Argument</th>
+          <th>64-bit register</th>
+          <th>32-bit register</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>1st</td>
+          <td><code>%rdi</code></td>
+          <td><code>%edi</code></td>
+      </tr>
+      <tr>
+          <td>2nd</td>
+          <td><code>%rsi</code></td>
+          <td><code>%esi</code></td>
+      </tr>
+      <tr>
+          <td>3rd</td>
+          <td><code>%rdx</code></td>
+          <td><code>%edx</code></td>
+      </tr>
+      <tr>
+          <td>4th</td>
+          <td><code>%rcx</code></td>
+          <td><code>%ecx</code></td>
+      </tr>
+      <tr>
+          <td>Return</td>
+          <td><code>%rax</code></td>
+          <td><code>%eax</code></td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="essential-gdb-commands">Essential GDB Commands
 </h3><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>Command</th>
-					<th>Purpose</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><code>b phase_X</code></td>
-					<td>Set breakpoint at phase X entry</td>
-			</tr>
-			<tr>
-					<td><code>b explode_bomb</code></td>
-					<td>Safety breakpoint (intercept explosion)</td>
-			</tr>
-			<tr>
-					<td><code>r</code></td>
-					<td>Restart the program</td>
-			</tr>
-			<tr>
-					<td><code>c</code></td>
-					<td>Continue execution</td>
-			</tr>
-			<tr>
-					<td><code>disassemble func</code></td>
-					<td>Disassemble a function</td>
-			</tr>
-			<tr>
-					<td><code>x/s 0xADDR</code></td>
-					<td>View memory as a string</td>
-			</tr>
-			<tr>
-					<td><code>x/wd 0xADDR</code></td>
-					<td>View memory as decimal integer (4 bytes)</td>
-			</tr>
-			<tr>
-					<td><code>x/8gx 0xADDR</code></td>
-					<td>View 8 giant (8-byte) words in hex</td>
-			</tr>
-			<tr>
-					<td><code>Ctrl + C</code></td>
-					<td>Forcefully interrupt running program</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>Command</th>
+          <th>Purpose</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><code>b phase_X</code></td>
+          <td>Set breakpoint at phase X entry</td>
+      </tr>
+      <tr>
+          <td><code>b explode_bomb</code></td>
+          <td>Safety breakpoint (intercept explosion)</td>
+      </tr>
+      <tr>
+          <td><code>r</code></td>
+          <td>Restart the program</td>
+      </tr>
+      <tr>
+          <td><code>c</code></td>
+          <td>Continue execution</td>
+      </tr>
+      <tr>
+          <td><code>disassemble func</code></td>
+          <td>Disassemble a function</td>
+      </tr>
+      <tr>
+          <td><code>x/s 0xADDR</code></td>
+          <td>View memory as a string</td>
+      </tr>
+      <tr>
+          <td><code>x/wd 0xADDR</code></td>
+          <td>View memory as decimal integer (4 bytes)</td>
+      </tr>
+      <tr>
+          <td><code>x/8gx 0xADDR</code></td>
+          <td>View 8 giant (8-byte) words in hex</td>
+      </tr>
+      <tr>
+          <td><code>Ctrl + C</code></td>
+          <td>Forcefully interrupt running program</td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="core-formulas">Core Formulas
 </h3><ul>

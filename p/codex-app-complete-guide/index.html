@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" dir="ltr">
+<html lang="zh-cn" dir="ltr">
     <head><meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="全面拆解 Codex APP 全部功能：沙箱权限、多项目并行、GPT Image 画图、计划模式、Git Worktree、云端运行、Skills/MCP、定时自动化与 Computer Use。">
 <title>Codex APP 保姆级全攻略：从安装到自动化，一期精通</title>
 
 <link rel='canonical' href='https://Siborne.top/p/codex-app-complete-guide/'>
 
-<link rel="stylesheet" href="/scss/style.min.2fc63162b3b7b973ae054c9569ab9bb0455ce14e86f8cbeaf0dee6392a75f367.css"><meta property='og:title' content="Codex APP 保姆级全攻略：从安装到自动化，一期精通">
+<link rel="stylesheet" href="/scss/style.min.5bf08a26efbbe6485f1b49b129db64cc18a327231b2e4ee94ce6ca10b4dd5b14.css"><meta property='og:title' content="Codex APP 保姆级全攻略：从安装到自动化，一期精通">
 <meta property='og:description' content="全面拆解 Codex APP 全部功能：沙箱权限、多项目并行、GPT Image 画图、计划模式、Git Worktree、云端运行、Skills/MCP、定时自动化与 Computer Use。">
 <meta property='og:url' content='https://Siborne.top/p/codex-app-complete-guide/'>
 <meta property='og:site_name' content='Siborne'>
@@ -721,54 +721,54 @@
 </h3><p>Codex 的权限系统全部围绕**沙箱（Sandbox）**展开，这是 Harness Engineering 概念的典型工程实现——用操作系统级别的机制，把 AI 的能力约束在可控范围内。</p>
 <p><strong>默认限制：</strong></p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>限制</th>
-					<th>说明</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>沙箱内文件</td>
-					<td>默认<strong>直接读写</strong>，不需要逐文件审批</td>
-			</tr>
-			<tr>
-					<td>沙箱外文件</td>
-					<td><strong>禁止访问</strong></td>
-			</tr>
-			<tr>
-					<td>联网</td>
-					<td><strong>默认禁止</strong></td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>限制</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>沙箱内文件</td>
+          <td>默认<strong>直接读写</strong>，不需要逐文件审批</td>
+      </tr>
+      <tr>
+          <td>沙箱外文件</td>
+          <td><strong>禁止访问</strong></td>
+      </tr>
+      <tr>
+          <td>联网</td>
+          <td><strong>默认禁止</strong></td>
+      </tr>
+  </tbody>
 </table></div>
 <p>这两条硬性限制不是靠模型自觉，而是通过操作系统底层机制实现的（Mac 用 Seatbelt/Sandbox，Windows 有对应机制）。</p>
 <p><strong>三个权限档位：</strong></p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>档位</th>
-					<th>说明</th>
-					<th>推荐</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>人工审批</td>
-					<td>每次提权都需要手动确认</td>
-					<td>最安全但繁琐</td>
-			</tr>
-			<tr>
-					<td><strong>自动审查</strong></td>
-					<td>小模型自动审查低风险操作，高风险才人工确认</td>
-					<td>✅ <strong>推荐</strong></td>
-			</tr>
-			<tr>
-					<td>完全访问</td>
-					<td>无视沙箱限制，可执行一切操作</td>
-					<td>⚠️ 慎用</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>档位</th>
+          <th>说明</th>
+          <th>推荐</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>人工审批</td>
+          <td>每次提权都需要手动确认</td>
+          <td>最安全但繁琐</td>
+      </tr>
+      <tr>
+          <td><strong>自动审查</strong></td>
+          <td>小模型自动审查低风险操作，高风险才人工确认</td>
+          <td>✅ <strong>推荐</strong></td>
+      </tr>
+      <tr>
+          <td>完全访问</td>
+          <td>无视沙箱限制，可执行一切操作</td>
+          <td>⚠️ 慎用</td>
+      </tr>
+  </tbody>
 </table></div>
 <blockquote>
 <p>当 Codex 需要访问沙箱外文件或联网时，会发起「提权（Escalate）」申请。</p>
@@ -911,22 +911,22 @@
 </h2><h3 id="插件市场">插件市场
 </h3><p>左侧边栏 → 插件，分为两类：</p>
 <div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>类型</th>
-					<th>说明</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td><strong>插件</strong></td>
-					<td>第三方服务的能力注入（GitHub、Gmail、Netlify 等）</td>
-			</tr>
-			<tr>
-					<td><strong>技能（Skills）</strong></td>
-					<td>带目录的专业能力说明书</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>类型</th>
+          <th>说明</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>插件</strong></td>
+          <td>第三方服务的能力注入（GitHub、Gmail、Netlify 等）</td>
+      </tr>
+      <tr>
+          <td><strong>技能（Skills）</strong></td>
+          <td>带目录的专业能力说明书</td>
+      </tr>
+  </tbody>
 </table></div>
 <h3 id="示例github--gmail-联动">示例：GitHub + Gmail 联动
 </h3><ol>
@@ -1055,70 +1055,70 @@
 <hr>
 <h2 id="十二总结codex-app-能力全景">十二、总结：Codex APP 能力全景
 </h2><div class="table-wrapper"><table>
-	<thead>
-			<tr>
-					<th>能力</th>
-					<th>说明</th>
-					<th>亮点</th>
-			</tr>
-	</thead>
-	<tbody>
-			<tr>
-					<td>沙箱权限</td>
-					<td>OS 级安全隔离 + 自动审查</td>
-					<td>安全与便利兼顾</td>
-			</tr>
-			<tr>
-					<td>多项目并行</td>
-					<td>多项目、多对话同时跑</td>
-					<td>物理隔离，互不干扰</td>
-			</tr>
-			<tr>
-					<td>画图</td>
-					<td>GPT Image 内置</td>
-					<td>风格一致，直接嵌入项目</td>
-			</tr>
-			<tr>
-					<td>计划模式</td>
-					<td>先对齐再执行</td>
-					<td>避免返工</td>
-			</tr>
-			<tr>
-					<td>Git Worktree</td>
-					<td>分支级并行开发</td>
-					<td>不同文件夹，真正隔离</td>
-			</tr>
-			<tr>
-					<td>云端运行</td>
-					<td>GitHub 联动云端执行</td>
-					<td>手机审批，随时干活</td>
-			</tr>
-			<tr>
-					<td>记忆系统</td>
-					<td>AGENTS.md 项目级 + 全局</td>
-					<td>告别重复交代</td>
-			</tr>
-			<tr>
-					<td>定时自动化</td>
-					<td>插件 + 定时任务 + MEMORY</td>
-					<td>积累经验，越用越稳</td>
-			</tr>
-			<tr>
-					<td>Skills</td>
-					<td>可复用专业能力包</td>
-					<td>官方/第三方/自建</td>
-			</tr>
-			<tr>
-					<td>MCP</td>
-					<td>标准化外部工具接入</td>
-					<td>Supabase、Netlify 等</td>
-			</tr>
-			<tr>
-					<td>Computer Use</td>
-					<td>自动操作电脑</td>
-					<td>Mac 专属，后台运行</td>
-			</tr>
-	</tbody>
+  <thead>
+      <tr>
+          <th>能力</th>
+          <th>说明</th>
+          <th>亮点</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>沙箱权限</td>
+          <td>OS 级安全隔离 + 自动审查</td>
+          <td>安全与便利兼顾</td>
+      </tr>
+      <tr>
+          <td>多项目并行</td>
+          <td>多项目、多对话同时跑</td>
+          <td>物理隔离，互不干扰</td>
+      </tr>
+      <tr>
+          <td>画图</td>
+          <td>GPT Image 内置</td>
+          <td>风格一致，直接嵌入项目</td>
+      </tr>
+      <tr>
+          <td>计划模式</td>
+          <td>先对齐再执行</td>
+          <td>避免返工</td>
+      </tr>
+      <tr>
+          <td>Git Worktree</td>
+          <td>分支级并行开发</td>
+          <td>不同文件夹，真正隔离</td>
+      </tr>
+      <tr>
+          <td>云端运行</td>
+          <td>GitHub 联动云端执行</td>
+          <td>手机审批，随时干活</td>
+      </tr>
+      <tr>
+          <td>记忆系统</td>
+          <td>AGENTS.md 项目级 + 全局</td>
+          <td>告别重复交代</td>
+      </tr>
+      <tr>
+          <td>定时自动化</td>
+          <td>插件 + 定时任务 + MEMORY</td>
+          <td>积累经验，越用越稳</td>
+      </tr>
+      <tr>
+          <td>Skills</td>
+          <td>可复用专业能力包</td>
+          <td>官方/第三方/自建</td>
+      </tr>
+      <tr>
+          <td>MCP</td>
+          <td>标准化外部工具接入</td>
+          <td>Supabase、Netlify 等</td>
+      </tr>
+      <tr>
+          <td>Computer Use</td>
+          <td>自动操作电脑</td>
+          <td>Mac 专属，后台运行</td>
+      </tr>
+  </tbody>
 </table></div>
 <hr>
 <blockquote>

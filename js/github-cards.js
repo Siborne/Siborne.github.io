@@ -57,7 +57,33 @@
         }
     }
 
+    let localDataPromise = null;
+
+    function getLocalData() {
+        if (!localDataPromise) {
+            localDataPromise = (async () => {
+                const url = window.__githubDataUrl;
+                if (!url) return null;
+
+                try {
+                    const response = await fetch(url, { cache: 'no-store' });
+                    if (!response.ok) return null;
+                    return await response.json();
+                } catch (error) {
+                    console.warn('Local GitHub data load failed:', error);
+                    return null;
+                }
+            })();
+        }
+        return localDataPromise;
+    }
+
     async function fetchRepoData(repo) {
+        const local = await getLocalData();
+        if (local && local.repos && local.repos[repo]) {
+            return local.repos[repo];
+        }
+
         const cached = getCachedData(repo);
         if (cached) return cached;
 
@@ -89,8 +115,10 @@
     }
 
     function updateCard(card, data) {
+        const desc = card.querySelector('[data-field="description"]');
+        if (desc) desc.classList.remove('is-loading');
+
         if (!data) {
-            const desc = card.querySelector('[data-field="description"]');
             if (desc) desc.textContent = '暂无描述';
             return;
         }
@@ -100,7 +128,6 @@
             card.style.setProperty('--lang-color', getLangColor(data.language));
         }
 
-        const desc = card.querySelector('[data-field="description"]');
         if (desc) desc.textContent = data.description;
 
         const topics = card.querySelector('[data-field="topics"]');
