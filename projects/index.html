@@ -6,11 +6,11 @@
 
 <link rel='canonical' href='https://Siborne.top/projects/'>
 
-<link rel="stylesheet" href="/scss/style.min.7cf83fa4046ca71848d4f8d586735b188fa182955a4c8935c1cbec587e514b76.css"><meta property='og:title' content="开源项目 | Projects">
+<link rel="stylesheet" href="/scss/style.min.89277d1a735b753558113ab38f201ef77a1a90cb44f1eea347ffce50c51facb4.css"><meta property='og:title' content="开源项目 | Projects">
 <meta property='og:description' content="">
 <meta property='og:url' content='https://Siborne.top/projects/'>
 <meta property='og:site_name' content='Siborne'>
-<meta property='og:type' content='article'><meta property='article:section' content='Page' /><meta property='article:modified_time' content='2026-12-23T10:55:28&#43;08:00'/>
+<meta property='og:type' content='article'><meta property='article:section' content='Page' /><meta property='article:modified_time' content='2026-12-23T11:16:23&#43;08:00'/>
 <meta name="twitter:title" content="开源项目 | Projects">
 <meta name="twitter:description" content=""><div class="loading">
   
@@ -33,6 +33,13 @@
     height: 100%;
     z-index: 99;
     background-color: #f5f5fa;
+    transition: opacity 0.3s ease;
+  }
+
+  .loading.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
    
@@ -67,15 +74,24 @@
 </style>
 
 <script>
-  function initLoading() {
-    let loading = document.querySelector(".loading");
-    document.addEventListener("DOMContentLoaded", function () {
-      
-      loading.style.display = "none";
-    });
-  }
+  (function () {
+    var loading = document.querySelector(".loading");
+    if (!loading) return;
 
-  initLoading();
+    function hide() {
+      loading.classList.add("is-hidden");
+      loading.style.display = "none";
+    }
+
+    if (document.readyState === "complete") {
+      hide();
+      return;
+    }
+
+    document.addEventListener("DOMContentLoaded", hide, { once: true });
+    window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 2500);
+  })();
 </script>
 
     </head>
@@ -498,7 +514,7 @@
 
 
         <span>
-            最后更新于 Dec 23, 2026 10:55 &#43;0800
+            最后更新于 Dec 23, 2026 11:16 &#43;0800
         </span>
     </section></footer>
 
@@ -1199,50 +1215,7 @@
         
         
         
-        <article class="project-card contribution-card" data-repo="2754LM/oj_helper" style="--stagger: 22">
-            <div class="project-card-header">
-                <div class="contribution-repo">
-                    <span class="contribution-owner">2754LM</span>
-                    <h3 class="project-name">oj_helper</h3>
-                </div>
-                <span class="project-badge contribution-badge" title="Pull Requests">PR × <span data-field="pr-total">4</span></span>
-            </div>
-            <p class="project-description is-loading" data-field="description"><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--short"></span></p>
-            <div class="project-tags" data-field="topics"></div>
-            <div class="project-stats">
-                <span class="stat-item" data-field="stars" title="Stars">
-                    <svg class="stat-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
-                    <span class="stat-value">-</span>
-                </span>
-                <span class="stat-item" data-field="forks" title="Forks">
-                    <svg class="stat-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>
-                    <span class="stat-value">-</span>
-                </span>
-                <span class="stat-item" data-field="language" title="Language">
-                    <span class="lang-dot"></span>
-                    <span class="stat-value">-</span>
-                </span>
-                <span class="stat-item" data-field="license" title="License">
-                    <svg class="stat-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.75.75V2h.985c.591 0 1.174.185 1.654.53l1.893 1.29c.036.025.07.05.104.078H15.25a.75.75 0 0 1 0 1.5h-.85l-1.35 4.273a2.75 2.75 0 1 1-2.3 0L11.9 5.092 8.918 3.707a.25.25 0 0 0-.217 0L5.716 5.092l1.15 3.61a2.75 2.75 0 1 1-2.299 0L3.22 5h-.97a.75.75 0 0 1 0-1.5h1.853a.25.25 0 0 0 .104-.078l1.894-1.29A2.9 2.9 0 0 1 7.765 2h.985V.75a.75.75 0 0 1 1.5 0ZM3.05 10.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm9.4 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/></svg>
-                    <span class="stat-value">-</span>
-                </span>
-            </div>
-            <div class="project-actions">
-                <a href="https://github.com/2754LM/oj_helper/pulls?q=is%3Apr+author%3ASiborne" target="_blank" rel="noopener" class="project-btn project-btn-primary">
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25-1a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg>
-                    查看 PR
-                </a>
-                <a href="https://github.com/2754LM/oj_helper" target="_blank" rel="noopener" class="project-btn project-btn-secondary">
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-                    GitHub
-                </a>
-            </div>
-        </article>
-        
-        
-        
-        
-        <article class="project-card contribution-card" data-repo="openquartz/easy-event" style="--stagger: 23">
+        <article class="project-card contribution-card" data-repo="openquartz/easy-event" style="--stagger: 22">
             <div class="project-card-header">
                 <div class="contribution-repo">
                     <span class="contribution-owner">openquartz</span>
@@ -1285,7 +1258,7 @@
         
         
         
-        <article class="project-card contribution-card" data-repo="openquartz/java-obj-diff" style="--stagger: 24">
+        <article class="project-card contribution-card" data-repo="openquartz/java-obj-diff" style="--stagger: 23">
             <div class="project-card-header">
                 <div class="contribution-repo">
                     <span class="contribution-owner">openquartz</span>
@@ -1330,6 +1303,7 @@
 
 <script>window.__githubToken='';window.__githubDataUrl='\/js\/github-data.json';</script>
 <script src="/js/github-cards.js" defer></script>
+<script src="/js/spotlight-cards.js" defer></script>
 
 
         <div class="article-list--compact links">
@@ -1520,7 +1494,7 @@
 
 
 
-    <script src=https://Siborne.top/js/topbar.min.js></script>
+    <script src="https://Siborne.top/js/topbar.min.js" defer></script>
 
 
 

@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/zh-tw/p/csapp-bomb-lab/'>
 
-<link rel="stylesheet" href="/scss/style.min.7cf83fa4046ca71848d4f8d586735b188fa182955a4c8935c1cbec587e514b76.css"><meta property='og:title' content="CMU 15-213（CS:APP）Bomb Lab 通關實錄：從組合語言小白到拆彈高手">
+<link rel="stylesheet" href="/scss/style.min.89277d1a735b753558113ab38f201ef77a1a90cb44f1eea347ffce50c51facb4.css"><meta property='og:title' content="CMU 15-213（CS:APP）Bomb Lab 通關實錄：從組合語言小白到拆彈高手">
 <meta property='og:description' content="完整記錄 CMU CS:APP Bomb Lab 六個關卡的拆彈過程，逐行解讀 x86-64 組合語言程式碼，涵蓋函式傳參約定、迴圈與陣列、跳轉表、遞迴二分搜尋、位元運算字元映射、鏈結串列重組降序驗證等核心考點。">
 <meta property='og:url' content='https://Siborne.top/zh-tw/p/csapp-bomb-lab/'>
 <meta property='og:site_name' content='Siborne'>
@@ -34,6 +34,13 @@
     height: 100%;
     z-index: 99;
     background-color: #f5f5fa;
+    transition: opacity 0.3s ease;
+  }
+
+  .loading.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
    
@@ -68,15 +75,24 @@
 </style>
 
 <script>
-  function initLoading() {
-    let loading = document.querySelector(".loading");
-    document.addEventListener("DOMContentLoaded", function () {
-      
-      loading.style.display = "none";
-    });
-  }
+  (function () {
+    var loading = document.querySelector(".loading");
+    if (!loading) return;
 
-  initLoading();
+    function hide() {
+      loading.classList.add("is-hidden");
+      loading.style.display = "none";
+    }
+
+    if (document.readyState === "complete") {
+      hide();
+      return;
+    }
+
+    document.addEventListener("DOMContentLoaded", hide, { once: true });
+    window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 2500);
+  })();
 </script>
 
     </head>
@@ -1962,7 +1978,7 @@
 
 
 
-    <script src=https://Siborne.top/js/topbar.min.js></script>
+    <script src="https://Siborne.top/js/topbar.min.js" defer></script>
 
 
 

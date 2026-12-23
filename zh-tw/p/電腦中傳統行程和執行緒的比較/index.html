@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/zh-tw/p/%E9%9B%BB%E8%85%A6%E4%B8%AD%E5%82%B3%E7%B5%B1%E8%A1%8C%E7%A8%8B%E5%92%8C%E5%9F%B7%E8%A1%8C%E7%B7%92%E7%9A%84%E6%AF%94%E8%BC%83/'>
 
-<link rel="stylesheet" href="/scss/style.min.7cf83fa4046ca71848d4f8d586735b188fa182955a4c8935c1cbec587e514b76.css"><meta property='og:title' content="電腦中傳統行程和執行緒的比較">
+<link rel="stylesheet" href="/scss/style.min.89277d1a735b753558113ab38f201ef77a1a90cb44f1eea347ffce50c51facb4.css"><meta property='og:title' content="電腦中傳統行程和執行緒的比較">
 <meta property='og:description' content="作業系統相關知識，行程與執行緒比較">
 <meta property='og:url' content='https://Siborne.top/zh-tw/p/%E9%9B%BB%E8%85%A6%E4%B8%AD%E5%82%B3%E7%B5%B1%E8%A1%8C%E7%A8%8B%E5%92%8C%E5%9F%B7%E8%A1%8C%E7%B7%92%E7%9A%84%E6%AF%94%E8%BC%83/'>
 <meta property='og:site_name' content='Siborne'>
@@ -34,6 +34,13 @@
     height: 100%;
     z-index: 99;
     background-color: #f5f5fa;
+    transition: opacity 0.3s ease;
+  }
+
+  .loading.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
    
@@ -68,15 +75,24 @@
 </style>
 
 <script>
-  function initLoading() {
-    let loading = document.querySelector(".loading");
-    document.addEventListener("DOMContentLoaded", function () {
-      
-      loading.style.display = "none";
-    });
-  }
+  (function () {
+    var loading = document.querySelector(".loading");
+    if (!loading) return;
 
-  initLoading();
+    function hide() {
+      loading.classList.add("is-hidden");
+      loading.style.display = "none";
+    }
+
+    if (document.readyState === "complete") {
+      hide();
+      return;
+    }
+
+    document.addEventListener("DOMContentLoaded", hide, { once: true });
+    window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 2500);
+  })();
 </script>
 
     </head>
@@ -972,7 +988,7 @@
 
 
 
-    <script src=https://Siborne.top/js/topbar.min.js></script>
+    <script src="https://Siborne.top/js/topbar.min.js" defer></script>
 
 
 

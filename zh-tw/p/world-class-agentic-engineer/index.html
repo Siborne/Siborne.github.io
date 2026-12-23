@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://Siborne.top/zh-tw/p/world-class-agentic-engineer/'>
 
-<link rel="stylesheet" href="/scss/style.min.7cf83fa4046ca71848d4f8d586735b188fa182955a4c8935c1cbec587e514b76.css"><meta property='og:title' content="如何成為世界級的 Agentic 工程師">
+<link rel="stylesheet" href="/scss/style.min.89277d1a735b753558113ab38f201ef77a1a90cb44f1eea347ffce50c51facb4.css"><meta property='og:title' content="如何成為世界級的 Agentic 工程師">
 <meta property='og:description' content="為什麼有些人用 Agent 能造出火箭，而你卻連兩塊石頭都疊不起來？本文揭示了頂級 Agentic 工程師的核心心法：少即是多、上下文為王、分離研究與實作、利用諂媚偏差、用規則和技能迭代演化你的 Agent 人格。">
 <meta property='og:url' content='https://Siborne.top/zh-tw/p/world-class-agentic-engineer/'>
 <meta property='og:site_name' content='Siborne'>
@@ -34,6 +34,13 @@
     height: 100%;
     z-index: 99;
     background-color: #f5f5fa;
+    transition: opacity 0.3s ease;
+  }
+
+  .loading.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
    
@@ -68,15 +75,24 @@
 </style>
 
 <script>
-  function initLoading() {
-    let loading = document.querySelector(".loading");
-    document.addEventListener("DOMContentLoaded", function () {
-      
-      loading.style.display = "none";
-    });
-  }
+  (function () {
+    var loading = document.querySelector(".loading");
+    if (!loading) return;
 
-  initLoading();
+    function hide() {
+      loading.classList.add("is-hidden");
+      loading.style.display = "none";
+    }
+
+    if (document.readyState === "complete") {
+      hide();
+      return;
+    }
+
+    document.addEventListener("DOMContentLoaded", hide, { once: true });
+    window.addEventListener("load", hide, { once: true });
+    setTimeout(hide, 2500);
+  })();
 </script>
 
     </head>
@@ -1054,7 +1070,7 @@
 
 
 
-    <script src=https://Siborne.top/js/topbar.min.js></script>
+    <script src="https://Siborne.top/js/topbar.min.js" defer></script>
 
 
 
