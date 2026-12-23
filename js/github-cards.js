@@ -149,15 +149,26 @@
         updateStat('license', data.license);
     }
 
+    function updateContribution(card, contribution) {
+        if (!contribution) return;
+
+        const totalEl = card.querySelector('[data-field="pr-total"]');
+        if (totalEl) totalEl.textContent = contribution.total;
+    }
+
     async function initCards() {
         const cards = document.querySelectorAll('.project-card[data-repo]');
         if (cards.length === 0) return;
+
+        const local = await getLocalData();
+        const contributions = local && local.contributions ? local.contributions : {};
 
         const promises = Array.from(cards).map(async (card) => {
             const repo = card.getAttribute('data-repo');
             if (!repo) return;
             const data = await fetchRepoData(repo);
             updateCard(card, data);
+            updateContribution(card, contributions[repo]);
         });
 
         await Promise.allSettled(promises);
